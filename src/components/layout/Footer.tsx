@@ -1,19 +1,20 @@
 import { Link } from 'react-router-dom';
 import { ShoppingBag, Instagram, Facebook, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
-import { getMarketplaceData } from '../../utils/marketplaceStore';
+import { useMarketplaceData } from '../../utils/marketplaceStore';
+import Logo from '../shared/Logo';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const { store } = getMarketplaceData();
+  const { store } = useMarketplaceData();
 
   return (
     <footer className="bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 pt-16 pb-8 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
         {/* Brand */}
         <div className="space-y-6">
-          <Link to="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-red-600 to-red-700 rounded-lg flex items-center justify-center">
-              <ShoppingBag className="text-white w-5 h-5" />
+          <Link to="/" className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-slate-950/10 border border-white/10 flex items-center justify-center shadow-[0_20px_60px_-30px_rgba(229,9,20,0.12)] backdrop-blur-sm">
+              <Logo className="w-6 h-6" />
             </div>
             <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white uppercase">
               {store.name}
@@ -46,10 +47,10 @@ export default function Footer() {
 
         {/* Quick Links */}
         <div>
-          <h4 className="text-slate-900 dark:text-white font-bold mb-6">Marketplace</h4>
+          <h4 className="text-slate-900 font-bold mb-6">Marketplace</h4>
           <ul className="space-y-4">
             <li>
-              <Link to="/marketplace?cat=youtube" className="text-slate-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 transition-colors">
+              <Link to="/marketplace?cat=youtube" className="text-slate-600 hover:text-[#E11D48] transition-colors">
                 YouTube Channels
               </Link>
             </li>
@@ -73,10 +74,10 @@ export default function Footer() {
 
         {/* Support */}
         <div>
-          <h4 className="text-slate-900 dark:text-white font-bold mb-6">Company</h4>
+          <h4 className="text-slate-900 font-bold mb-6">Company</h4>
           <ul className="space-y-4">
             <li>
-              <Link to="/about" className="text-slate-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 transition-colors">
+              <Link to="/about" className="text-slate-600 hover:text-[#E11D48] transition-colors">
                 About Us
               </Link>
             </li>
@@ -107,7 +108,7 @@ export default function Footer() {
             </div>
             <div className="text-slate-500 dark:text-slate-400">
               <p className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">Phone</p>
-              <p className="text-sm font-medium">{store.phone}</p>
+              <a href={`tel:${store.phone}`} className="text-sm font-medium hover:text-red-600 transition-colors">{store.phone}</a>
             </div>
           </div>
           <div className="flex items-start gap-3 group">
@@ -116,7 +117,7 @@ export default function Footer() {
             </div>
             <div className="text-slate-500 dark:text-slate-400">
               <p className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">Email</p>
-              <p className="text-sm font-medium">{store.email}</p>
+              <a href={`mailto:${store.email}`} className="text-sm font-medium hover:text-red-600 transition-colors">{store.email}</a>
             </div>
           </div>
           <div className="flex items-start gap-3 group">

@@ -4,7 +4,17 @@
  */
 
 const getEnv = (key: string, defaultValue?: string): string => {
-  const value = import.meta.env[`VITE_${key}`] || process.env[key] || defaultValue;
+  const runtimeEnv = (import.meta as ImportMeta & { env?: Record<string, string | boolean | undefined> }).env;
+  const rawValue = runtimeEnv?.[`VITE_${key}`];
+  const nodeEnv = typeof process !== 'undefined' && typeof process.env !== 'undefined'
+    ? (process.env as Record<string, string | undefined>)
+    : {};
+  const value = typeof rawValue === 'string'
+    ? rawValue
+    : typeof rawValue === 'boolean'
+      ? String(rawValue)
+      : nodeEnv[key] || defaultValue;
+
   if (!value && !defaultValue) {
     console.warn(`Missing environment variable: ${key}`);
   }

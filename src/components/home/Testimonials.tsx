@@ -30,7 +30,11 @@ export default function Testimonials() {
 
         {/* Scrolling container */}
         <div className="overflow-hidden">
-          <div className="marquee flex gap-6">
+          <motion.div
+            className="flex w-max gap-6 will-change-transform"
+            animate={{ x: ['0%', '-50%'] }}
+            transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+          >
             {displayList.map((testimonial, idx) => (
               <motion.div
                 key={`${testimonial.id}-${idx}`}
@@ -81,7 +85,7 @@ export default function Testimonials() {
                 </div>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
 
@@ -91,7 +95,7 @@ export default function Testimonials() {
           Ready to start your digital journey?
         </p>
         <a
-          href={`https://wa.me/${store.whatsapp}?text=${encodeURIComponent('Hello Gura Nawe, I want to explore your digital assets.')}`}
+          href="https://wa.me/250780188958?text=Hello%20Gura%20Nawe%2C%20I%20want%20to%20explore%20your%20digital%20assets."
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-2 bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 text-white px-8 py-4 rounded-2xl font-bold shadow-lg shadow-red-600/40 transition-all hover:scale-105"

@@ -9,7 +9,7 @@ import { registerServiceWorker } from './utils/serviceWorker';
 initializeGA();
 
 // Register service worker for offline support
-if (import.meta.env.PROD) {
+if ((import.meta as ImportMeta & { env?: { PROD?: boolean } }).env?.PROD) {
   registerServiceWorker();
 }
 

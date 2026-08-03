@@ -21,7 +21,12 @@ export const measureCoreWebVitals = () => {
       const lcpObserver = new PerformanceObserver((list) => {
         const entries = list.getEntries();
         const lastEntry = entries[entries.length - 1];
-        vitals.LCP = lastEntry.renderTime || lastEntry.loadTime;
+        const numericValue = 'renderTime' in lastEntry && typeof lastEntry.renderTime === 'number'
+          ? lastEntry.renderTime
+          : 'loadTime' in lastEntry && typeof lastEntry.loadTime === 'number'
+            ? lastEntry.loadTime
+            : 0;
+        vitals.LCP = numericValue;
       });
       lcpObserver.observe({ entryTypes: ['largest-contentful-paint'] });
     } catch (e) {
@@ -87,7 +92,7 @@ export const trackPageLoadPerformance = () => {
       tcp: navTiming.connectEnd - navTiming.connectStart,
       ttfb: navTiming.responseStart - navTiming.requestStart,
       download: navTiming.responseEnd - navTiming.responseStart,
-      domParse: navTiming.domInteractive - navTiming.domLoading,
+      domParse: navTiming.domInteractive - (navTiming as PerformanceNavigationTiming & { domLoading?: number }).domLoading,
       domContent: navTiming.domContentLoadedEventEnd - navTiming.domContentLoadedEventStart,
       loadComplete: navTiming.loadEventEnd - navTiming.loadEventStart,
       total: navTiming.loadEventEnd - navTiming.fetchStart,

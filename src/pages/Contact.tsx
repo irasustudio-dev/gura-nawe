@@ -8,9 +8,14 @@ import { getMarketplaceData } from '../utils/marketplaceStore';
 import SectionHeader from '../components/shared/SectionHeader';
 import { contactFormSchema, validateForm } from '../utils/validation';
 import { notifySuccess, notifyError } from '../utils/notifications';
+import { useSEO } from '../utils/seo';
 
 export default function Contact() {
   const { store } = getMarketplaceData();
+  useSEO({
+    title: "Contact GURA NAWE - Rwanda's Premium Digital Assets & Social Media Marketplace",
+    description: "Reach GURA NAWE for premium digital asset trading and social media marketplace support. Contact us via WhatsApp or email for secure, professional service in Rwanda.",
+  });
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formData, setFormData] = useState({
@@ -26,7 +31,7 @@ export default function Contact() {
       value: store.phone, 
       icon: MessageCircle, 
       color: "text-emerald-500",
-      link: `https://wa.me/${store.whatsapp}`
+      link: 'https://wa.me/250780188958'
     },
     { 
       label: "Official Email", 

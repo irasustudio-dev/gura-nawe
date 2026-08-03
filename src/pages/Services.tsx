@@ -20,8 +20,8 @@ export default function Services() {
   const { services, store } = getMarketplaceData();
 
   useSEO({
-    title: 'Social Media Solutions - GURA NAWE',
-    description: 'Professional help with YouTube monetization, account recovery, social media growth, and copyright issue resolution.',
+    title: "GURA NAWE - Rwanda's Premium Digital Assets & Social Media Marketplace | Services",
+    description: "Rwanda's premium digital assets and social media marketplace for professional services, growth support, recovery and monetization. Secure and trusted WhatsApp service from GURA NAWE.",
   });
 
   const solutionServices = [
@@ -177,7 +177,7 @@ export default function Services() {
                 Need a custom campaign? Send us the brief and we will build a growth package for your brand.
               </p>
               <a
-                href={`https://wa.me/${store.whatsapp}`}
+                href="https://wa.me/250780188958?text=Hello%20Gura%20Nawe%2C%20I%20need%20a%20custom%20social%20media%20package."
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-3 bg-white text-red-600 px-8 py-4 rounded-3xl font-bold shadow-xl shadow-white/20 transition-all hover:scale-105"

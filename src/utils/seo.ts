@@ -10,8 +10,8 @@ interface MetaConfig {
 }
 
 const defaultMeta: MetaConfig = {
-  title: 'GURA NAWE - Premium Digital Assets & Software Marketplace',
-  description: 'GURA NAWE is a premium digital assets and software marketplace for creators, brands, and digital entrepreneurs with secure WhatsApp support.',
+  title: "GURA NAWE - Rwanda's Premium Digital Assets & Social Media Marketplace",
+  description: "GURA NAWE is Rwanda's premium digital assets and social media marketplace for creators, influencers, and businesses. Buy, sell and scale social media accounts with secure WhatsApp support and trusted local expertise.",
   image: 'https://guranawe.rw/og-image.jpg',
   type: 'website',
 };
@@ -49,6 +49,7 @@ export const useSEO = (config: Partial<MetaConfig> = {}) => {
     updateOrCreateMeta('og:title', meta.title);
     updateOrCreateMeta('og:description', meta.description);
     updateOrCreateMeta('og:type', meta.type || 'website');
+    updateOrCreateMeta('og:site_name', 'GURA NAWE');
     if (meta.image) {
       updateOrCreateMeta('og:image', meta.image);
     }
@@ -58,7 +59,9 @@ export const useSEO = (config: Partial<MetaConfig> = {}) => {
     let canonicalTag = document.querySelector('link[rel="canonical"]');
     if (!canonicalTag) {
       canonicalTag = document.createElement('link');
-      canonicalTag.rel = 'canonical';
+      if (canonicalTag instanceof HTMLMetaElement || canonicalTag instanceof Element) {
+        canonicalTag.setAttribute('rel', 'canonical');
+      }
       document.head.appendChild(canonicalTag);
     }
     canonicalTag.setAttribute('href', canonical);
@@ -81,7 +84,7 @@ export const useSEO = (config: Partial<MetaConfig> = {}) => {
       updateTwitter('twitter:image', meta.image);
     }
 
-  }, [location.pathname, meta]);
+  }, [location.pathname, JSON.stringify(meta)]);
 };
 
 // Structured data for schema.org
@@ -102,8 +105,8 @@ export const organizationSchema = {
   '@type': 'Organization',
   name: 'GURA NAWE',
   url: 'https://guranawe.rw',
-  logo: 'https://guranawe.rw/logo.png',
-  description: 'Digital marketplace for buying and selling social media assets',
+  logo: 'https://guranawe.rw/logo.svg',
+  description: "GURA NAWE is Rwanda's premium digital assets and social media marketplace for creators, influencers, and brands.",
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'Customer Service',

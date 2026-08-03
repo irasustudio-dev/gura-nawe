@@ -16,7 +16,8 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import { useTheme } from '../../context/ThemeContext';
 import { cn } from '../../utils/utils';
-import { getMarketplaceData } from '../../utils/marketplaceStore';
+import { useMarketplaceData } from '../../utils/marketplaceStore';
+import Logo from '../shared/Logo';
 
 const navLinks = [
   { name: 'Home', path: '/', icon: HomeIcon },
@@ -32,7 +33,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
-  const { store } = getMarketplaceData();
+  const { store } = useMarketplaceData();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,37 +50,37 @@ export default function Navbar() {
   return (
     <nav className={cn(
       "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-4 py-3",
-      scrolled ? "glass shadow-soft-lg" : "bg-transparent"
+      scrolled ? "glass shadow-soft-lg border-b border-slate-700/40" : "bg-transparent"
     )}>
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 group z-10">
-          <motion.div 
-            whileHover={{ rotate: 12 }}
-            className="w-10 h-10 bg-gradient-to-br from-red-600 to-red-700 rounded-xl flex items-center justify-center shadow-xl shadow-red-500/20"
+      <div className="max-w-7xl mx-auto flex w-full flex-wrap items-center justify-between gap-3">
+        <Link to="/" className="flex items-center gap-3 group z-10">
+          <motion.div
+            whileHover={{ rotate: 12, scale: 1.05 }}
+            className="w-11 h-11 rounded-2xl bg-slate-950/10 border border-white/10 flex items-center justify-center shadow-[0_20px_60px_-30px_rgba(229,9,20,0.12)] backdrop-blur-sm"
           >
-            <ShoppingBag className="text-white w-6 h-6" />
+            <Logo className="w-7 h-7" />
           </motion.div>
           <div>
-            <span className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white block leading-none">
+            <span className="text-lg sm:text-xl font-bold tracking-tight text-slate-100 block leading-none">
               {store.name}
             </span>
-            <span className="text-[9px] sm:text-[10px] uppercase tracking-widest font-semibold text-red-600 dark:text-red-400">
+            <span className="text-[9px] sm:text-[10px] uppercase tracking-widest font-semibold text-[#EF4444]">
               Digital Market
             </span>
           </div>
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex flex-wrap items-center gap-6">
           {navLinks.map((link) => (
             <Link
               key={link.path}
               to={link.path}
               className={cn(
-                "text-sm font-medium transition-colors duration-200",
+                "text-sm font-medium transition-colors duration-200 whitespace-nowrap",
                 location.pathname === link.path 
-                  ? "text-red-600 dark:text-red-400 font-semibold" 
-                  : "text-slate-600 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400"
+                  ? "text-[#E11D48] font-semibold" 
+                  : "text-slate-700 hover:text-[#E11D48]"
               )}
             >
               {link.name}
@@ -92,17 +93,17 @@ export default function Navbar() {
             whileHover={{ rotate: 20 }}
             whileTap={{ scale: 0.95 }}
             onClick={toggleTheme}
-            className="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors backdrop-blur-sm"
+            className="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 shadow-sm hover:bg-red-50 transition-colors backdrop-blur-sm"
             aria-label="Toggle theme"
           >
             {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
           </motion.button>
           
           <a
-            href={`https://wa.me/${store.whatsapp}`}
+            href="https://wa.me/250780188958?text=Hello%20Gura%20Nawe%2C%20I%20would%20like%20to%20chat%20about%20a%20digital%20asset."
             target="_blank"
             rel="noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 bg-[#0cf862] hover:bg-[#07c24c] text-white px-3 sm:px-4 py-2 rounded-xl font-semibold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40"
+            className="hidden sm:inline-flex items-center gap-1.5 bg-[#E11D48] hover:bg-[#DC2626] text-white px-3 sm:px-4 py-2 rounded-xl font-semibold text-xs sm:text-sm transition-all shadow-lg shadow-[#E11D48]/25"
           >
             <MessageCircle size={16} />
             <span className="hidden md:inline">WhatsApp</span>
@@ -112,7 +113,7 @@ export default function Navbar() {
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors backdrop-blur-sm"
+            className="md:hidden p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-red-50 transition-colors backdrop-blur-sm"
           >
             {isOpen ? <X size={20} /> : <Menu size={20} />}
           </motion.button>
@@ -126,10 +127,10 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0, y: -10 }}
             animate={{ opacity: 1, height: 'auto', y: 0 }}
             exit={{ opacity: 0, height: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden glass mt-3 rounded-2xl overflow-hidden"
+            transition={{ duration: 0.25 }}
+            className="md:hidden glass mt-3 rounded-2xl overflow-hidden max-h-[calc(100vh-5.5rem)]"
           >
-            <div className="p-4 flex flex-col gap-2">
+            <div className="p-4 flex flex-col gap-2 overflow-y-auto max-h-[calc(100vh-8rem)]">
               {navLinks.map((link, i) => (
                 <motion.div
                   key={link.path}
@@ -142,8 +143,8 @@ export default function Navbar() {
                     className={cn(
                       "flex items-center gap-3 p-3 rounded-lg transition-all duration-200",
                       location.pathname === link.path
-                        ? "bg-red-500/20 text-red-600 dark:text-red-400 font-medium"
-                        : "text-slate-600 dark:text-slate-300 hover:bg-slate-100/50 dark:hover:bg-slate-800/50"
+                        ? "bg-[#EF4444]/10 text-[#EF4444] font-medium"
+                        : "text-slate-300 hover:bg-slate-800/60"
                     )}
                   >
                     <link.icon size={18} />
@@ -155,10 +156,10 @@ export default function Navbar() {
               <motion.a
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.95 }}
-                href={`https://wa.me/${store.whatsapp}`}
+                href="https://wa.me/250780188958?text=Hello%20Gura%20Nawe%2C%20I%20would%20like%20to%20chat%20about%20a%20digital%20asset."
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-center gap-2 bg-[#0cf862] hover:bg-[#07c24c] text-white p-3 rounded-lg font-bold shadow-lg shadow-emerald-500/20 transition-all text-sm"
+                className="flex items-center justify-center gap-2 bg-[#EF4444] hover:bg-[#DC2626] text-white p-3 rounded-lg font-bold shadow-lg shadow-[#EF4444]/25 transition-all text-sm"
               >
                 <MessageCircle size={18} />
                 <span>WhatsApp</span>

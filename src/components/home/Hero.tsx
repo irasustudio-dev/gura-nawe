@@ -4,8 +4,9 @@ import {
   Zap, Star
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { getMarketplaceData } from '../../utils/marketplaceStore';
-import { Testimonials } from '../components/home/Testimonials';
+import { useMarketplaceData } from '../../utils/marketplaceStore';
+import { cn, getSafeImageUrl } from '../../utils/utils';
+import { useState } from 'react';
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -22,7 +23,7 @@ const itemVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
+    transition: { duration: 0.6, ease: 'easeOut' as const },
   },
 };
 
@@ -35,10 +36,22 @@ const statMetrics = [
 ];
 
 export default function Hero() {
-  const { store } = getMarketplaceData();
+  const { store } = useMarketplaceData();
+  const heroImageUrl = 'https://images.unsplash.com/photo-1559027615-0f4b5ea4b7bb?q=80&w=1200&auto=format&fit=crop';
+  const fallbackHeroImage = getSafeImageUrl(undefined, 'Premium digital marketplace', '#ef4444');
+  const [heroImageSrc, setHeroImageSrc] = useState(() => getSafeImageUrl(heroImageUrl, 'Premium digital marketplace', '#ef4444'));
+
+  const handleHeroImageError = () => {
+    setHeroImageSrc((current: string) => {
+      if (current === fallbackHeroImage) {
+        return current;
+      }
+      return fallbackHeroImage;
+    });
+  };
 
   return (
-    <section className="relative min-h-screen pt-20 sm:pt-32 pb-16 sm:pb-24 overflow-hidden">
+    <section className="relative min-h-[calc(100vh-4rem)] lg:min-h-screen pt-20 sm:pt-32 pb-16 sm:pb-24 overflow-hidden">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
           animate={{ x: [0, 50, 0], y: [0, -50, 0] }}
@@ -63,7 +76,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-center">
           <motion.div variants={containerVariants} initial="hidden" animate="visible">
             <motion.div variants={itemVariants} className="inline-flex">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-red-100 to-orange-100 dark:from-red-900/30 dark:to-orange-900/30 text-red-600 dark:text-red-400 text-xs font-bold uppercase tracking-wider shadow-lg shadow-red-500/10 border border-red-200/50 dark:border-red-800/50 backdrop-blur-sm">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-red-100 text-[#E11D48] text-xs font-bold uppercase tracking-wider shadow-sm">
                 <motion.span
                   className="flex h-2 w-2 rounded-full bg-red-600"
                   animate={{ scale: [1, 1.2, 1] }}
@@ -109,7 +122,7 @@ export default function Hero() {
                 <motion.button
                   whileHover={{ scale: 1.02, y: -2 }}
                   whileTap={{ scale: 0.98, y: 0 }}
-                  className="w-full sm:w-auto flex items-center justify-center gap-3 bg-gradient-to-r from-red-600 via-red-500 to-orange-600 hover:shadow-xl hover:shadow-red-600/40 text-white px-8 sm:px-10 py-4 sm:py-5 rounded-2xl font-bold text-lg shadow-lg shadow-red-600/30 transition-all duration-300 border border-red-400/20"
+                  className="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#E11D48] hover:bg-[#DC2626] text-white px-8 sm:px-10 py-4 sm:py-5 rounded-2xl font-bold text-lg shadow-lg shadow-[#E11D48]/20 transition-all duration-300"
                 >
                   <ShoppingBag size={24} />
                   Browse Marketplace
@@ -118,12 +131,12 @@ export default function Hero() {
               </Link>
 
               <motion.a
-                href={`https://wa.me/${store.whatsapp}`}
+                href="https://wa.me/250780188958?text=Hello%20Gura%20Nawe%2C%20I%20want%20to%20learn%20about%20your%20digital%20assets."
                 target="_blank"
                 rel="noreferrer"
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98, y: 0 }}
-                className="w-full sm:w-auto flex items-center justify-center gap-3 bg-white/10 dark:bg-slate-800/50 backdrop-blur-md text-slate-900 dark:text-white hover:bg-white/20 dark:hover:bg-slate-800/70 px-8 sm:px-10 py-4 sm:py-5 rounded-2xl font-bold text-lg shadow-lg border border-slate-200/30 dark:border-slate-600/30 transition-all duration-300"
+                className="w-full sm:w-auto flex items-center justify-center gap-3 bg-slate-100 text-slate-900 hover:bg-slate-200 px-8 sm:px-10 py-4 sm:py-5 rounded-2xl font-bold text-lg shadow-sm border border-slate-200 transition-all duration-300"
               >
                 <MessageCircle size={24} className="text-[#0cf862]" />
                 Chat on WhatsApp
@@ -137,10 +150,8 @@ export default function Hero() {
                   variants={itemVariants}
                   whileHover={{ scale: 1.05, y: -4 }}
                   className={cn(
-                    "group relative p-4 sm:p-5 rounded-2xl backdrop-blur-xl border transition-all duration-300",
-                    "bg-white/10 dark:bg-slate-800/20 border-white/20 dark:border-slate-600/20",
-                    "hover:border-white/40 dark:hover:border-slate-500/40",
-                    "hover:bg-white/15 dark:hover:bg-slate-800/30"
+                    "group relative p-4 sm:p-5 rounded-2xl border transition-all duration-300 bg-white border-slate-200",
+                    "hover:border-[#E11D48] hover:shadow-md hover:shadow-[#E11D48]/10"
                   )}
                 >
                   <div className={cn(
@@ -168,21 +179,22 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="relative h-96 sm:h-[500px] lg:h-[600px] flex items-center justify-center"
+            className="relative h-[min(70vh,720px)] max-h-[740px] min-h-[420px] flex items-center justify-center"
           >
             <motion.div
               animate={{ y: [0, -20, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="relative w-full max-w-sm sm:max-w-md lg:max-w-lg aspect-square"
+              className="relative w-full max-w-[34rem] sm:max-w-[40rem] lg:max-w-[46rem] aspect-square"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-red-500/20 via-purple-500/10 to-blue-500/10 rounded-3xl blur-3xl" />
               <div className="relative w-full h-full rounded-3xl lg:rounded-[40px] overflow-hidden shadow-2xl border-4 sm:border-8 border-white/20 dark:border-slate-700/30 backdrop-blur-xl">
                 <img
-                  src="https://images.unsplash.com/photo-1559027615-0f4b5ea4b7bb?q=80&w=1200&auto=format&fit=crop"
+                  src={heroImageSrc}
                   alt="Premium digital marketplace"
+                  onError={handleHeroImageError}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">

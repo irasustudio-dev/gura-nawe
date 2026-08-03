@@ -40,10 +40,10 @@ export default function CategoryMenu() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 md:gap-6 mb-8 md:mb-10 lg:mb-12">
           <div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white mb-2">
-              Premium Marketplace
+              Explore Categories
             </h2>
             <p className="text-slate-500 dark:text-slate-400 max-w-2xl">
-              Curated digital assets, creator accounts, and growth services for ambitious brands.
+              Browse curated digital assets by platform and find the right fit for your next growth move.
             </p>
           </div>
           <Link 

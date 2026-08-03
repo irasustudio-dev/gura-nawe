@@ -1,31 +1,44 @@
 import { useSEO } from '../utils/seo';
 import Hero from '../components/home/Hero';
-import CategoryMenu from '../components/home/CategoryMenu';
-import ProductCard from '../components/home/ProductCard';
 import ServiceCard from '../components/home/ServiceCard';
 import Testimonials from '../components/home/Testimonials';
 import SectionHeader from '../components/shared/SectionHeader';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Star, ShieldCheck, Zap, Upload } from 'lucide-react';
-import { getMarketplaceData } from '../utils/marketplaceStore';
+import { useMarketplaceData } from '../utils/marketplaceStore';
+import ProductCard from '../components/home/ProductCard';
 
 export default function Home() {
-  const { store, products, services } = getMarketplaceData();
+  const { store, services, products } = useMarketplaceData();
   useSEO({
-    title: 'GURA NAWE - Premium Digital Assets & Software Marketplace',
-    description: 'GURA NAWE is a premium digital assets and software marketplace for creator accounts, social media properties, and growth services with trusted WhatsApp support.',
+    title: "GURA NAWE - Rwanda's Premium Digital Assets & Social Media Marketplace",
+    description: "GURA NAWE is Rwanda's premium digital marketplace for creators, influencers and brands. Buy, sell and scale social media accounts with secure WhatsApp support and trusted local expertise.",
   });
 
-  const featuredProducts = products.slice(0, 4);
   const featuredServices = services.slice(0, 3);
 
+  const featuredProducts = products.filter((p) => p.isFeatured).slice(0, 6);
+
   const whatsappMessage = encodeURIComponent("Hello GURA NAWE, I want to sell my digital asset. Here are the details...");
-  const sellLink = `https://wa.me/${store.whatsapp}?text=${whatsappMessage}`;
+  const sellLink = `https://wa.me/250780188958?text=${whatsappMessage}`;
 
   return (
     <div className="pt-10">
       <Hero />
+      {/* Featured Listings */}
+      {featuredProducts.length > 0 && (
+        <section className="py-12">
+          <div className="max-w-7xl mx-auto px-4">
+            <SectionHeader title="Featured Listings" subtitle="Handpicked digital assets for fast growth" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+              {featuredProducts.map((p) => (
+                <ProductCard key={p.id} product={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       
       {/* Sell Your Asset CTA - Prominent Button */}
       <section className="py-8 bg-gradient-to-r from-red-50 to-red-100 dark:from-red-900/10 dark:to-red-900/10 border-y border-red-200 dark:border-red-900/30">
@@ -44,38 +57,6 @@ export default function Home() {
               <Upload size={22} />
               Start Selling
             </a>
-          </div>
-        </div>
-      </section>
-
-      <CategoryMenu />
-
-      {/* Featured Products - Moved to top */}
-      <section className="py-24 bg-slate-50/50 dark:bg-slate-950/50">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-12">
-            <SectionHeader 
-              title="Premium Marketplace" 
-              subtitle="Curated digital assets, creator accounts, and growth services for ambitious brands."
-              className="mb-0"
-            />
-            <Link to="/marketplace" className="px-6 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 font-bold flex items-center gap-2 text-red-600 hover:bg-red-600 hover:text-white dark:hover:bg-red-600 transition-all shadow-sm">
-              Browse All <ArrowRight size={18} />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
-            {featuredProducts.map((product, idx) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-              >
-                <ProductCard product={product} />
-              </motion.div>
-            ))}
           </div>
         </div>
       </section>
@@ -160,7 +141,7 @@ export default function Home() {
                 <Link to="/marketplace" className="w-full sm:w-auto bg-white text-red-600 px-10 py-5 rounded-[24px] font-bold text-lg shadow-2xl transition-all hover:scale-105 active:scale-95">
                   Browse Store
                 </Link>
-                <a href={`https://wa.me/${store.whatsapp}`} target="_blank" rel="noreferrer" className="w-full sm:w-auto bg-slate-900/40 backdrop-blur-md text-white border border-white/20 px-10 py-5 rounded-[24px] font-bold text-lg shadow-xl transition-all hover:bg-slate-900/60 active:scale-95">
+                <a href="https://wa.me/250780188958?text=Hello%20Gura%20Nawe%2C%20I%20need%20help%20with%20my%20digital%20assets." target="_blank" rel="noreferrer" className="w-full sm:w-auto bg-slate-900/40 backdrop-blur-md text-white border border-white/20 px-10 py-5 rounded-[24px] font-bold text-lg shadow-xl transition-all hover:bg-slate-900/60 active:scale-95">
                   Chat With Us
                 </a>
               </div>

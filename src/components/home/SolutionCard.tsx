@@ -1,6 +1,5 @@
 import { LucideIcon } from 'lucide-react';
 import { motion } from 'motion/react';
-import { getMarketplaceData } from '../../utils/marketplaceStore';
 
 interface SolutionCardProps {
   icon: LucideIcon;
@@ -17,13 +16,12 @@ export default function SolutionCard({
   whatsappMessage,
   whatsappNumber,
 }: SolutionCardProps) {
-  const { store } = getMarketplaceData();
-  const activeNumber = whatsappNumber ?? store.whatsapp;
+  const WHATSAPP_NUMBER = '250780188958';
 
   const handleWhatsApp = () => {
     const encodedMessage = encodeURIComponent(whatsappMessage);
     window.open(
-      `https://wa.me/${activeNumber}?text=${encodedMessage}`,
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`,
       '_blank'
     );
   };

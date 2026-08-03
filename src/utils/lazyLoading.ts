@@ -1,12 +1,12 @@
-import { lazy, Suspense, ReactNode } from 'react';
-import { PageLoader } from './Loaders';
+import { createElement, lazy, Suspense, type ComponentType, type LazyExoticComponent, type ReactNode, type RefObject } from 'react';
+import { PageLoader } from '../components/shared/Loaders';
 
 /**
  * Lazy loading utility for routes and components
  * Reduces initial bundle size by code splitting
  */
 
-export const loadRoute = (importFunc: () => Promise<{ default: React.ComponentType<any> }>) => {
+export const loadRoute = (importFunc: () => Promise<{ default: ComponentType<any> }>) => {
   return lazy(importFunc);
 };
 
@@ -15,20 +15,16 @@ export const loadRoute = (importFunc: () => Promise<{ default: React.ComponentTy
  */
 export const LazyRoute = ({
   Component,
-  fallback = <PageLoader />,
+  fallback,
 }: {
-  Component: React.LazyExoticComponent<React.ComponentType<any>>;
+  Component: LazyExoticComponent<ComponentType<any>>;
   fallback?: ReactNode;
-}) => (
-  <Suspense fallback={fallback}>
-    <Component />
-  </Suspense>
-);
+}) => createElement(Suspense, { fallback: fallback ?? createElement(PageLoader) }, createElement(Component));
 
 /**
  * Pre-load components before they're needed
  */
-export const preloadComponent = (importFunc: () => Promise<{ default: React.ComponentType<any> }>) => {
+export const preloadComponent = (importFunc: () => Promise<{ default: ComponentType<any> }>) => {
   importFunc();
 };
 
@@ -36,9 +32,9 @@ export const preloadComponent = (importFunc: () => Promise<{ default: React.Comp
  * Eager load on user interaction (hover, focus)
  */
 export const createInteractiveLazyComponent = (
-  importFunc: () => Promise<{ default: React.ComponentType<any> }>,
+  importFunc: () => Promise<{ default: ComponentType<any> }>,
 ) => {
-  let component: React.ComponentType<any> | null = null;
+  let component: ComponentType<any> | null = null;
 
   const preload = () => {
     if (!component) {
@@ -59,7 +55,7 @@ export const createInteractiveLazyComponent = (
  * Load component when it comes into view
  */
 export const createIntersectionLazyComponent = (
-  importFunc: () => Promise<{ default: React.ComponentType<any> }>,
+  importFunc: () => Promise<{ default: ComponentType<any> }>,
 ) => {
   let hasBeenInView = false;
 
@@ -68,7 +64,7 @@ export const createIntersectionLazyComponent = (
       return importFunc();
     }
 
-    return new Promise((resolve) => {
+    return new Promise<{ default: ComponentType<any> }>((resolve) => {
       const checkInterval = setInterval(() => {
         if (hasBeenInView) {
           clearInterval(checkInterval);
@@ -82,7 +78,7 @@ export const createIntersectionLazyComponent = (
 /**
  * Mark component as viewed
  */
-export const useIntersectionLazy = (ref: React.RefObject<HTMLElement>) => {
+export const useIntersectionLazy = (ref: RefObject<HTMLElement>) => {
   if (!ref.current || typeof IntersectionObserver === 'undefined') return;
 
   const observer = new IntersectionObserver(([entry]) => {

@@ -3,8 +3,8 @@ import { Star, TrendingUp, MessageCircle, ArrowUpRight, Zap } from 'lucide-react
 import { motion } from 'motion/react';
 import { Product } from '../../types';
 import { generateWhatsAppLink } from '../../utils/whatsapp';
-import { formatPrice } from '../../utils/utils';
-import type { FC } from 'react';
+import { formatPrice, getSafeImageUrl } from '../../utils/utils';
+import { useEffect, useState, type FC } from 'react';
 
 interface ProductCardProps {
   product: Product;
@@ -12,6 +12,21 @@ interface ProductCardProps {
 
 const ProductCard: FC<ProductCardProps> = ({ product }) => {
   const whatsappUrl = generateWhatsAppLink(product.name, product.priceRWF);
+  const fallbackImage = getSafeImageUrl(undefined, product.name || 'Marketplace', '#ef4444');
+  const [imageSrc, setImageSrc] = useState(() => getSafeImageUrl(product.thumbnail, product.name || 'Marketplace', '#ef4444'));
+
+  useEffect(() => {
+    setImageSrc(getSafeImageUrl(product.thumbnail, product.name || 'Marketplace', '#ef4444'));
+  }, [product.name, product.thumbnail]);
+
+  const handleImageError = () => {
+    setImageSrc((current) => {
+      if (current === fallbackImage) {
+        return current;
+      }
+      return fallbackImage;
+    });
+  };
 
   return (
     <motion.div
@@ -19,9 +34,9 @@ const ProductCard: FC<ProductCardProps> = ({ product }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, ease: "easeOut" }}
-      className="group relative h-full overflow-hidden"
+      className="group relative h-full overflow-hidden min-h-[24rem]"
     >
-      <div className="card-premium relative flex flex-col h-full overflow-hidden shadow-soft-lg hover:shadow-2xl hover:shadow-red-500/50 card-hover-lift">
+      <div className="relative flex flex-col h-full overflow-hidden bg-white border border-slate-200 rounded-[28px] shadow-sm hover:shadow-md transition-transform duration-300 hover:-translate-y-1.5">
         {/* Gradient Accent Top */}
         <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-red-500/10 to-transparent rounded-full blur-2xl pointer-events-none" />
         
@@ -51,18 +66,19 @@ const ProductCard: FC<ProductCardProps> = ({ product }) => {
 
         {/* Trending Label */}
         {product.isFeatured && (
-          <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg bg-white/90 dark:bg-slate-800/90 shadow-lg backdrop-blur-sm">
-            <TrendingUp size={12} className="text-red-600 animate-pulse-subtle" />
-            <span className="text-[9px] sm:text-[10px] font-bold text-red-600 dark:text-red-400">Trending</span>
+          <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-lg bg-white shadow-sm backdrop-blur-sm border border-slate-200">
+            <TrendingUp size={12} className="text-[#E11D48] animate-pulse-subtle" />
+            <span className="text-[9px] sm:text-[10px] font-bold text-[#E11D48]">Trending</span>
           </div>
         )}
 
         {/* Image Container */}
-        <div className="relative w-full aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-slate-800">
+        <div className="relative w-full aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-slate-800 min-h-[12rem]">
           <img
-            src={product.thumbnail}
+            src={imageSrc}
             alt={product.name}
             loading="lazy"
+            onError={handleImageError}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -75,15 +91,15 @@ const ProductCard: FC<ProductCardProps> = ({ product }) => {
             <motion.div 
               initial={{ scale: 0.9 }}
               animate={{ scale: 1 }}
-              className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold flex items-center gap-2 shadow-2xl"
+              className="bg-[#E11D48] text-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-[#E11D48]/20"
             >
-              View Details <ArrowUpRight size={16} className="text-red-600" />
+              View Details <ArrowUpRight size={16} />
             </motion.div>
           </Link>
         </div>
 
         {/* Content */}
-        <div className="p-4 sm:p-5 flex flex-col flex-grow relative z-10">
+        <div className="p-4 sm:p-5 flex flex-col flex-grow relative z-10 min-h-[16rem]">
           {/* Platform & Rating */}
           <div className="flex items-center justify-between mb-2 sm:mb-3 gap-2">
             <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap">

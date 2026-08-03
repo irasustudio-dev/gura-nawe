@@ -28,8 +28,8 @@ const ServiceCard: FC<ServiceCardProps> = ({ service }) => {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      whileHover={{ y: -8 }}
-      className="group relative bg-white dark:bg-slate-900 rounded-[32px] p-8 border border-slate-100 dark:border-slate-800 hover:border-red-500 group transition-all duration-500 hover:shadow-2xl shadow-sm flex flex-col h-full"
+      whileHover={{ y: -8, scale: 1.01 }}
+      className="group relative bg-white dark:bg-[#0b0f19] rounded-[32px] p-8 border border-slate-100 dark:border-[#222831] hover:border-[#E50914] transition-all duration-500 hover:shadow-red-glow shadow-sm flex flex-col h-full"
     >
       {service.isPopular && (
         <div className="absolute -top-3 left-8 z-10 bg-gradient-to-r from-red-600 to-orange-600 text-white text-[10px] font-black uppercase tracking-[0.2em] px-4 py-1.5 rounded-full shadow-lg shadow-red-600/30 ring-4 ring-white dark:ring-slate-900">

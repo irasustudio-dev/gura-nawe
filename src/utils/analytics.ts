@@ -1,5 +1,12 @@
 import { env } from './env';
 
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
 /**
  * Initialize Google Analytics
  */
@@ -8,20 +15,18 @@ export const initializeGA = () => {
     return;
   }
 
-  // Load gtag script
   const script = document.createElement('script');
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${env.GOOGLE_ANALYTICS_ID}`;
   document.head.appendChild(script);
 
-  // Initialize gtag
   window.dataLayer = window.dataLayer || [];
-  function gtag() {
-    window.dataLayer.push(arguments);
-  }
-  (window as any).gtag = gtag;
-  gtag('js', new Date());
-  gtag('config', env.GOOGLE_ANALYTICS_ID);
+  const gtag = (...args: unknown[]) => {
+    window.dataLayer?.push(args);
+  };
+  window.gtag = gtag;
+  window.gtag('js', new Date());
+  window.gtag('config', env.GOOGLE_ANALYTICS_ID);
 };
 
 /**

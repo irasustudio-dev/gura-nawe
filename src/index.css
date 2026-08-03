@@ -33,10 +33,47 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --color-bg: #ffffff;
+    --color-text: #0f172a;
+    --color-body: #334155;
+    --color-surface: #f8fafc;
+    --color-surface-strong: #ffffff;
+    --color-border: #f1f5f9;
+    --color-accent: #E11D48;
+    --color-accent-dark: #DC2626;
+    --color-muted: #64748b;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --color-bg: #0f172a;
+    --color-text: #f8fafc;
+    --color-body: #cbd5e1;
+    --color-surface: #1e293b;
+    --color-surface-strong: #0f172a;
+    --color-border: #334155;
+    --color-accent: #E11D48;
+    --color-accent-dark: #DC2626;
+    --color-muted: #94a3b8;
+  }
+
+  html {
+    min-height: 100%;
+    background-color: var(--color-bg);
+  }
+
   body {
-    @apply font-sans bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300;
+    @apply font-sans transition-colors duration-300;
+    background-color: #ffffff !important;
+    color: #0f172a;
     -webkit-tap-highlight-color: transparent;
-    background-image: radial-gradient(circle at top left, rgba(239,68,68,0.09), transparent 24%), radial-gradient(circle at bottom right, rgba(59,130,246,0.08), transparent 30%);
+  }
+
+  .dark body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -102,7 +139,7 @@
   }
   
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+    @apply bg-red-200 dark:bg-slate-700 rounded-full;
   }
 }
 
@@ -139,105 +176,97 @@
 /* Glass Morphism Effects */
 @layer utilities {
   .glass {
-    @apply backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border border-white/20 dark:border-slate-800/50;
+    @apply backdrop-blur-md bg-white/95 dark:bg-slate-900/90 border border-slate-100 dark:border-slate-800 shadow-sm;
   }
   
   .glass-sm {
-    @apply backdrop-blur-sm bg-white/60 dark:bg-slate-900/60 border border-white/10 dark:border-slate-800/30;
+    @apply backdrop-blur-sm bg-white/85 dark:bg-slate-900/80 border border-slate-100 dark:border-slate-800;
   }
   
   .glass-lg {
-    @apply backdrop-blur-xl bg-white/90 dark:bg-slate-900/90 border border-white/30 dark:border-slate-800/70;
+    @apply backdrop-blur-xl bg-white/98 dark:bg-slate-900/95 border border-slate-100 dark:border-slate-800 shadow-md;
   }
 }
 
-/* Gradient Utilities */
+/* Red & White Gradient Utilities */
 @layer utilities {
   .bg-gradient-red {
-    @apply bg-gradient-to-r from-red-600 to-red-700;
+    @apply bg-gradient-to-r from-[#E11D48] to-[#DC2626];
   }
   
   .bg-gradient-red-orange {
-    @apply bg-gradient-to-r from-red-600 to-orange-600;
+    @apply bg-gradient-to-r from-[#E11D48] to-[#DC2626];
   }
   
   .text-gradient-red {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-red-600 to-red-700;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#E11D48] to-[#DC2626];
   }
   
   .text-gradient-emerald {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-red-600 to-emerald-500;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#E11D48] to-[#B91C1C];
   }
 }
 
-/* Shadow Utilities */
+/* Red Glow Shadow Utilities */
 @layer utilities {
   .shadow-soft-sm {
     @apply shadow-sm;
   }
   
   .shadow-soft-lg {
-    @apply shadow-lg;
+    @apply shadow-lg shadow-slate-200/50 dark:shadow-none;
   }
   
   .shadow-soft-xl {
-    @apply shadow-xl;
+    @apply shadow-xl shadow-slate-200/60 dark:shadow-none;
   }
   
   .shadow-red-glow {
-    @apply shadow-xl shadow-red-500/20;
+    box-shadow: 0 10px 30px -10px rgba(225, 29, 72, 0.4);
   }
   
   .shadow-red-glow-lg {
-    @apply shadow-2xl shadow-red-600/30;
+    box-shadow: 0 20px 40px -15px rgba(225, 29, 72, 0.5);
   }
 }
 
 /* Card Utilities */
 @layer utilities {
   .card-base {
-    @apply bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 transition-all duration-300;
+    @apply bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 transition-all duration-300 shadow-sm;
   }
   
   .card-premium {
-    @apply bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 hover:border-red-500/40 dark:hover:border-red-500/40 hover:shadow-2xl hover:shadow-red-500/50 transition-all duration-500;
+    @apply bg-white dark:bg-slate-900 rounded-3xl border border-slate-100 dark:border-slate-800 hover:border-red-500/30 dark:hover:border-red-500/30 hover:shadow-xl hover:shadow-red-500/10 transition-all duration-500;
   }
   
   .card-hover-lift {
-    @apply hover:-translate-y-2 transition-transform duration-300;
+    @apply hover:-translate-y-1.5 transition-transform duration-300;
   }
 }
 
 /* Button Utilities */
 @layer utilities {
   .btn-primary {
-    @apply bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700 text-white px-6 py-3 rounded-2xl font-bold transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-red-600/25 hover:shadow-2xl hover:shadow-red-500/50;
+    @apply bg-gradient-to-r from-[#E11D48] to-[#DC2626] hover:from-[#DC2626] hover:to-[#B91C1C] text-white px-6 py-3 rounded-2xl font-bold transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-red-600/20 hover:shadow-xl hover:shadow-red-600/35;
   }
   
   .btn-secondary {
-    @apply bg-white dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-100 dark:border-slate-700 px-6 py-3 rounded-2xl font-bold hover:bg-slate-50 dark:hover:bg-slate-700 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0;
+    @apply bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 px-6 py-3 rounded-2xl font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0;
   }
   
   .btn-ghost {
-    @apply text-slate-900 dark:text-white hover:text-red-600 dark:hover:text-red-400 transition-colors duration-200;
+    @apply text-slate-700 dark:text-slate-200 hover:text-[#E11D48] dark:hover:text-[#E11D48] transition-colors duration-200;
   }
 }
 
 /* Keyframe Animations */
 @keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 
 @keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-100%);
-  }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
 }

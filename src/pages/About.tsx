@@ -1,3 +1,4 @@
+import { useSEO } from '../utils/seo';
 import SectionHeader from '../components/shared/SectionHeader';
 import { 
   Users, Target, Award, Heart, MessageCircle, 
@@ -7,6 +8,10 @@ import { getMarketplaceData } from '../utils/marketplaceStore';
 
 export default function About() {
   const { store } = getMarketplaceData();
+  useSEO({
+    title: "About GURA NAWE - Rwanda's Premium Digital Assets & Social Media Marketplace",
+    description: "Learn how GURA NAWE connects creators and businesses across Rwanda with trusted digital asset trading, verified social media accounts and secure WhatsApp customer support.",
+  });
   const stats = [
     { label: "Active Buyers", value: "2K+", icon: Users },
     { label: "Accounts Sold", value: "500+", icon: ShoppingBag },
@@ -120,7 +125,7 @@ export default function About() {
           </div>
           <div className="shrink-0 flex flex-col gap-4 w-full md:w-auto">
              <a 
-              href={`https://wa.me/${store.whatsapp}`}
+              href="https://wa.me/250780188958?text=Hello%20Gura%20Nawe%2C%20I%20want%20to%20chat%20about%20your%20marketplace%20offerings."
               target="_blank" 
               rel="noreferrer"
               className="px-10 py-5 rounded-[24px] bg-[#0cf862] text-white font-black text-xl flex items-center justify-center gap-3 shadow-2xl shadow-emerald-500/20"

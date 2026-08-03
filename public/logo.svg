@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 100" role="img" aria-label="GURA NAWE logo">
+  <defs>
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E50914" />
+      <stop offset="100%" stop-color="#B20812" />
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#E50914" flood-opacity="0.35" />
+    </filter>
+  </defs>
+  <rect width="320" height="100" rx="24" fill="#0b0f19" />
+  <g filter="url(#glow)">
+    <rect x="16" y="16" width="68" height="68" rx="18" fill="url(#brandGrad)" />
+    <path d="M38 30h8v28l10-8h8v28h-8V50l-10 8h-8V30z" fill="#ffffff" />
+  </g>
+  <text x="100" y="60" font-family="Inter, sans-serif" font-size="32" font-weight="800" letter-spacing="-1" fill="#ffffff">GURA NAWE</text>
+</svg>

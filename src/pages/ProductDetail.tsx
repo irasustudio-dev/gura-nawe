@@ -4,15 +4,33 @@ import {
   CheckCircle2, Share2, Info, ChevronRight, PlayCircle
 } from 'lucide-react';
 import { generateWhatsAppLink } from '../utils/whatsapp';
-import { formatPrice, cn } from '../utils/utils';
+import { formatPrice, cn, getSafeImageUrl } from '../utils/utils';
 import { motion } from 'motion/react';
 import ProductCard from '../components/home/ProductCard';
 import { getMarketplaceData } from '../utils/marketplaceStore';
+import { useEffect, useState } from 'react';
+import { useSEO } from '../utils/seo';
 
 export default function ProductDetail() {
   const { id } = useParams();
   const { products } = getMarketplaceData();
   const product = products.find((p) => p.id === id);
+
+  useSEO({
+    title: product ? `${product.name} - GURA NAWE Marketplace` : 'Product Not Found - GURA NAWE',
+    description: product ? `View details and buy ${product.name} securely on GURA NAWE, Rwanda's premium digital assets and social media marketplace.` : 'Product not found on GURA NAWE marketplace. Browse verified digital assets and social media accounts in Rwanda.',
+  });
+
+  const fallbackImage = getSafeImageUrl(undefined, product?.name || 'Marketplace', '#ef4444');
+  const [imageSrc, setImageSrc] = useState(() => getSafeImageUrl(product?.thumbnail, product?.name || 'Marketplace', '#ef4444'));
+
+  useEffect(() => {
+    setImageSrc(getSafeImageUrl(product?.thumbnail, product?.name || 'Marketplace', '#ef4444'));
+  }, [product?.name, product?.thumbnail]);
+
+  const handleImageError = () => {
+    setImageSrc((current) => (current === fallbackImage ? current : fallbackImage));
+  };
 
   if (!product) {
     return (
@@ -47,9 +65,10 @@ export default function ProductDetail() {
                className="aspect-[16/10] bg-slate-100 dark:bg-slate-900 rounded-[40px] overflow-hidden border border-slate-100 dark:border-slate-800 shadow-2xl relative group"
             >
               <img 
-                src={product.thumbnail} 
+                src={imageSrc} 
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
                 alt={product.name} 
+                onError={handleImageError}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent flex flex-col justify-end p-8">
                  <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-2 rounded-xl text-white text-sm font-bold border border-white/20 self-start">
@@ -62,7 +81,7 @@ export default function ProductDetail() {
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-4">
               {[1, 2, 3, 4].map((i) => (
                 <div key={i} className="aspect-square bg-slate-100 dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 cursor-pointer hover:border-red-500 transition-all opacity-60 hover:opacity-100">
-                  <img src={product.thumbnail} className="w-full h-full object-cover" />
+                  <img src={imageSrc} className="w-full h-full object-cover" onError={handleImageError} />
                 </div>
               ))}
             </div>

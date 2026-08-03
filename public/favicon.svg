@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GURA NAWE favicon">
+  <defs>
+    <linearGradient id="favGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E50914" />
+      <stop offset="100%" stop-color="#B20812" />
+    </linearGradient>
+    <filter id="favGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#E50914" flood-opacity="0.4" />
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0b0f19" />
+  <g filter="url(#favGlow)">
+    <rect x="13" y="13" width="38" height="38" rx="10" fill="url(#favGrad)" />
+    <path d="M27 24h5v16l10-8h5v16h-5V38l-10 8h-5V24z" fill="#ffffff" />
+  </g>
+</svg>

@@ -4,14 +4,15 @@ import { Search, SlidersHorizontal, LayoutGrid, List, X } from 'lucide-react';
 import ProductCard from '../components/home/ProductCard';
 import SectionHeader from '../components/shared/SectionHeader';
 import { cn } from '../utils/utils';
-import { getMarketplaceData } from '../utils/marketplaceStore';
+import { useMarketplaceData } from '../utils/marketplaceStore';
+import { useSEO } from '../utils/seo';
 
 export default function Marketplace() {
   const [searchParams, setSearchParams] = useSearchParams();
   const catParam = searchParams.get('cat') || 'all';
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState(catParam);
-  const { categories, products } = getMarketplaceData();
+  const { categories, products } = useMarketplaceData();
 
   useEffect(() => {
     setActiveCategory(catParam);
@@ -19,12 +20,17 @@ export default function Marketplace() {
 
   const filteredProducts = useMemo(() => {
     return products.filter(p => {
+      const q = searchQuery.toLowerCase();
       const matchesCategory = activeCategory === 'all' || p.category === activeCategory;
-      const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                           p.description.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesSearch = p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, searchQuery, products]);
+
+  useSEO({
+    title: "Marketplace - GURA NAWE | Rwanda's Premium Digital Assets & Social Media Marketplace",
+    description: "Browse verified social media accounts and premium digital assets on GURA NAWE. Trusted Rwanda marketplace for creators, influencers and businesses.",
+  });
 
   const handleCategoryChange = (id: string) => {
     setActiveCategory(id);
@@ -32,7 +38,7 @@ export default function Marketplace() {
   };
 
   return (
-    <div className="pt-32 pb-24 min-h-screen">
+    <div className="pt-32 pb-24 min-h-screen bg-slate-50">
       <div className="max-w-7xl mx-auto px-4">
         <SectionHeader 
           title="Marketplace" 
@@ -49,7 +55,7 @@ export default function Marketplace() {
             <input 
               type="text" 
               placeholder="Search YouTube channels, TikTok accounts, eBooks..."
-              className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl py-4 pl-12 pr-4 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500 transition-all shadow-sm"
+              className="w-full bg-white border border-slate-200 rounded-2xl py-4 pl-12 pr-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E11D48]/20 focus:border-[#E11D48] transition-all shadow-sm"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -97,15 +103,15 @@ export default function Marketplace() {
           <p className="text-slate-500 font-medium">
             Showing <span className="text-slate-900 dark:text-white font-bold">{filteredProducts.length}</span> assets
           </p>
-          <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-900 p-1.5 rounded-xl border border-slate-200 dark:border-slate-800">
-             <button className="p-2 rounded-lg bg-white dark:bg-slate-800 shadow-sm text-red-600"><LayoutGrid size={18} /></button>
-             <button className="p-2 rounded-lg text-slate-400"><List size={18} /></button>
+          <div className="flex items-center gap-2 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm">
+             <button className="p-2 rounded-lg bg-[#E11D48] text-white shadow-sm"><LayoutGrid size={18} /></button>
+             <button className="p-2 rounded-lg text-slate-500 hover:text-slate-700"><List size={18} /></button>
           </div>
         </div>
 
         {/* Product Grid */}
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 xl:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(18rem,1fr))] gap-4 sm:gap-5 lg:gap-6 xl:gap-8">
             {filteredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
