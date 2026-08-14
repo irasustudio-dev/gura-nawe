@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { ShoppingBag, MessageCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
