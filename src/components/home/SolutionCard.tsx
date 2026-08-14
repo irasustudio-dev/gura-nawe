@@ -16,7 +16,7 @@ export default function SolutionCard({
   whatsappMessage,
   whatsappNumber,
 }: SolutionCardProps) {
-  const WHATSAPP_NUMBER = '250780188958';
+  const WHATSAPP_NUMBER = whatsappNumber || '250780188958';
 
   const handleWhatsApp = () => {
     const encodedMessage = encodeURIComponent(whatsappMessage);

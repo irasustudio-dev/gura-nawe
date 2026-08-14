@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom';
 import { useMarketplaceData } from '../../utils/marketplaceStore';
 import { cn, getSafeImageUrl } from '../../utils/utils';
 import { useState } from 'react';
+
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -23,7 +24,7 @@ const itemVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: 'easeOut' as const },
+    transition: { duration: 0.6, ease: 'easeOut' },
   },
 };
 
@@ -42,7 +43,7 @@ export default function Hero() {
   const [heroImageSrc, setHeroImageSrc] = useState(() => getSafeImageUrl(heroImageUrl, 'Premium digital marketplace', '#ef4444'));
 
   const handleHeroImageError = () => {
-    setHeroImageSrc((current: string) => {
+    setHeroImageSrc((current) => {
       if (current === fallbackHeroImage) {
         return current;
       }
@@ -204,64 +205,15 @@ export default function Hero() {
                     transition={{ delay: 1.2 }}
                     className="flex items-center gap-2 mb-2"
                   >
-                    <motion.div
-                      animate={{ scale: [1, 1.2, 1] }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                      className="text-red-500"
-                    >
-                      ?
-                    </motion.div>
                     <span className="font-bold text-lg">New Premium Listing</span>
                   </motion.div>
                   <p className="text-sm text-white/80">Premium digital growth assets for modern creators.</p>
                 </div>
               </div>
             </motion.div>
-
-            <motion.div
-              animate={{ y: [0, -30, 0], x: [0, 10, 0], rotate: [0, 5, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="hidden lg:block absolute top-12 -right-8 z-20 max-w-xs"
-            >
-              <div className="bg-white/95 dark:bg-slate-800/80 backdrop-blur-xl p-5 rounded-2xl shadow-2xl border border-white/50 dark:border-slate-700/50 flex items-center gap-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-xl flex items-center justify-center text-white shadow-lg">
-                  <ArrowRight size={24} />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 font-bold uppercase tracking-widest">Active Sale</p>
-                  <p className="text-sm font-bold text-slate-900 dark:text-white">YouTube (98K Subs)</p>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              animate={{ y: [0, 30, 0], x: [0, -10, 0], rotate: [0, -5, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="hidden lg:block absolute -bottom-12 -left-12 z-20 max-w-xs"
-            >
-              <div className="bg-gradient-to-br from-red-600 to-orange-600 p-6 rounded-2xl shadow-2xl shadow-red-600/40 border border-red-400/30 text-white flex items-center gap-4">
-                <div className="text-right flex-1">
-                  <p className="text-2xl font-black">4K+</p>
-                  <p className="text-xs font-bold uppercase tracking-widest opacity-90">Trusted Volume</p>
-                </div>
-                <div className="w-px h-12 bg-white/20" />
-                <div className="w-12 h-12 bg-white/15 rounded-xl flex items-center justify-center font-black text-sm backdrop-blur">
-                  ?
-                </div>
-              </div>
-            </motion.div>
           </motion.div>
         </div>
       </div>
-
-      <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 2, repeat: Infinity }} className="lg:hidden flex justify-center mt-12">
-        <div className="flex flex-col items-center gap-2 text-slate-400">
-          <span className="text-xs font-semibold uppercase tracking-wider">Scroll</span>
-          <div className="w-6 h-10 border-2 border-slate-400 rounded-full flex justify-center">
-            <motion.div animate={{ y: [2, 6, 2] }} transition={{ duration: 2, repeat: Infinity }} className="w-1 h-2 bg-slate-400 rounded-full mt-1" />
-          </div>
-        </div>
-      </motion.div>
     </section>
   );
 }
