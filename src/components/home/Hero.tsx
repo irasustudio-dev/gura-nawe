@@ -6,7 +6,7 @@ export default function Hero() {
     <section className="relative w-full min-h-screen pt-32 pb-16 bg-slate-950 text-white flex items-center overflow-hidden">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
+
           <div className="w-full lg:col-span-7 flex flex-col items-start text-left">
             <div className="mb-4">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider shadow-sm">
