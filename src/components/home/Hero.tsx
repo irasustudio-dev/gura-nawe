@@ -1,8 +1,6 @@
 import { motion } from 'motion/react';
-import { ShoppingBag, MessageCircle, ArrowRight, ShieldCheck, Zap, Star } from 'lucide-react';
+import { ShoppingBag, MessageCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useMarketplaceData } from '../../utils/marketplaceStore';
-import { getSafeImageUrl } from '../../utils/utils';
 import { useState } from 'react';
 
 const containerVariants = {
@@ -23,21 +21,14 @@ const itemVariants = {
 };
 
 export default function Hero() {
-  const { store } = useMarketplaceData();
-  const heroImageUrl = 'https://images.unsplash.com/photo-1559027615-0f4b5ea4b7bb?q=80&w=1200&auto=format&fit=crop';
-  const fallbackHeroImage = getSafeImageUrl(undefined, 'Premium digital marketplace', '#ef4444');
-  const [heroImageSrc, setHeroImageSrc] = useState(() => getSafeImageUrl(heroImageUrl, 'Premium digital marketplace', '#ef4444'));
-
-  const handleHeroImageError = () => {
-    setHeroImageSrc((current) => (current === fallbackHeroImage ? current : fallbackHeroImage));
-  };
+  const [imgSrc, setImgSrc] = useState('https://images.unsplash.com/photo-1559027615-0f4b5ea4b7bb?q=80&w=1200&auto=format&fit=crop');
 
   return (
     <section className="relative w-full min-h-screen pt-28 pb-16 bg-slate-950 text-white flex items-center overflow-hidden">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
-          {/* Ibumoso: Amagambo n'Utubuto */}
+          {/* Ibumoso: Amagambo */}
           <motion.div 
             variants={containerVariants} 
             initial="hidden" 
@@ -89,7 +80,12 @@ export default function Hero() {
             className="w-full lg:col-span-5 flex items-center justify-center"
           >
             <div className="relative w-full max-w-md aspect-square rounded-3xl overflow-hidden shadow-2xl border border-slate-800 bg-slate-900">
-              <img src={heroImageSrc} alt="Hero" onError={handleHeroImageError} className="w-full h-full object-cover" />
+              <img 
+                src={imgSrc} 
+                alt="Hero" 
+                onError={() => setImgSrc('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop')}
+                className="w-full h-full object-cover" 
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
                 <span className="font-bold text-base">New Premium Listing</span>
                 <p className="text-xs text-slate-300">Premium digital growth assets for modern creators.</p>
