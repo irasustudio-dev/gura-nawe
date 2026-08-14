@@ -1,21 +1,15 @@
 import { motion } from 'motion/react';
-import { 
-  ShoppingBag, MessageCircle, ArrowRight, ShieldCheck, 
-  Zap, Star
-} from 'lucide-react';
+import { ShoppingBag, MessageCircle, ArrowRight, ShieldCheck, Zap, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useMarketplaceData } from '../../utils/marketplaceStore';
-import { cn, getSafeImageUrl } from '../../utils/utils';
+import { getSafeImageUrl } from '../../utils/utils';
 import { useState } from 'react';
 
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.2,
-    },
+    transition: { staggerChildren: 0.1, delayChildren: 0.2 },
   },
 };
 
@@ -30,11 +24,6 @@ const itemVariants = {
 
 const heroTitle = 'Premium digital assets for ambitious brands';
 const heroSubtitle = 'Discover curated creator assets, secure listings, and fast WhatsApp delivery.';
-const statMetrics = [
-  { icon: ShieldCheck, label: 'Secure Deals', value: '1,200+', color: 'from-red-500 to-red-600' },
-  { icon: Star, label: 'Verified Sellers', value: '4.9/5', color: 'from-yellow-500 to-yellow-600' },
-  { icon: Zap, label: 'Fast Support', value: '24/7', color: 'from-green-500 to-green-600' },
-];
 
 export default function Hero() {
   const { store } = useMarketplaceData();
@@ -43,174 +32,55 @@ export default function Hero() {
   const [heroImageSrc, setHeroImageSrc] = useState(() => getSafeImageUrl(heroImageUrl, 'Premium digital marketplace', '#ef4444'));
 
   const handleHeroImageError = () => {
-    setHeroImageSrc((current) => {
-      if (current === fallbackHeroImage) {
-        return current;
-      }
-      return fallbackHeroImage;
-    });
+    setHeroImageSrc((current) => (current === fallbackHeroImage ? current : fallbackHeroImage));
   };
 
   return (
-    <section className="relative min-h-[calc(100vh-4rem)] lg:min-h-screen pt-20 sm:pt-32 pb-16 sm:pb-24 overflow-hidden">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{ x: [0, 50, 0], y: [0, -50, 0] }}
-          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          className="hidden lg:block absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl from-red-500/20 via-orange-500/10 to-transparent rounded-full blur-[100px] will-change-transform"
-        />
-        <motion.div
-          animate={{ x: [0, -40, 0], y: [0, 40, 0] }}
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-          className="hidden lg:block absolute bottom-0 left-0 w-[500px] h-[500px] bg-gradient-to-tr from-blue-500/15 via-purple-500/10 to-transparent rounded-full blur-[100px] will-change-transform"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-          className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-gradient-to-r from-red-400/10 to-pink-400/10 rounded-full blur-[120px] will-change-transform"
-        />
-      </div>
-
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(148,163,184,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.05)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-center">
-          <motion.div variants={containerVariants} initial="hidden" animate="visible">
-            <motion.div variants={itemVariants} className="inline-flex">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-red-100 text-[#E11D48] text-xs font-bold uppercase tracking-wider shadow-sm">
-                <motion.span
-                  className="flex h-2 w-2 rounded-full bg-red-600"
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                />
+    <section className="relative w-full min-h-[calc(100vh-4rem)] lg:min-h-screen pt-24 sm:pt-32 pb-16 sm:pb-24 overflow-hidden bg-slate-950 text-white flex items-center">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <motion.div variants={containerVariants} initial="hidden" animate="visible" className="w-full">
+            <motion.div variants={itemVariants} className="inline-flex mb-4">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider shadow-sm">
+                <span className="flex h-2 w-2 rounded-full bg-red-600 animate-pulse" />
                 Verified Premium Marketplace
               </div>
             </motion.div>
 
             <motion.div variants={itemVariants}>
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.1] mt-6 mb-6">
+              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.1] mb-6">
                 {heroTitle.split(' ').slice(0, 2).join(' ')} <br />
-                <span className="relative inline-block mt-2">
-                  <span className="bg-gradient-to-r from-red-600 via-red-500 to-orange-600 text-transparent bg-clip-text">
-                    {heroTitle.split(' ').slice(2).join(' ')}
-                  </span>
-                  <motion.svg
-                    className="absolute -bottom-3 left-0 w-full h-3"
-                    viewBox="0 0 100 10"
-                    preserveAspectRatio="none"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 1.5, delay: 0.3 }}
-                  >
-                    <path
-                      d="M0 5 Q 25 0 50 5 T 100 5"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      fill="none"
-                      className="text-red-400/40"
-                    />
-                  </motion.svg>
+                <span className="bg-gradient-to-r from-red-500 via-red-400 to-orange-500 text-transparent bg-clip-text">
+                  {heroTitle.split(' ').slice(2).join(' ')}
                 </span>
               </h1>
             </motion.div>
 
-            <motion.p variants={itemVariants} className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mb-10 leading-relaxed">
+            <motion.p variants={itemVariants} className="text-base sm:text-lg text-slate-300 max-w-xl mb-8 leading-relaxed">
               {heroSubtitle}
             </motion.p>
 
-            <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12">
-              <Link to="/marketplace">
-                <motion.button
-                  whileHover={{ scale: 1.02, y: -2 }}
-                  whileTap={{ scale: 0.98, y: 0 }}
-                  className="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#E11D48] hover:bg-[#DC2626] text-white px-8 sm:px-10 py-4 sm:py-5 rounded-2xl font-bold text-lg shadow-lg shadow-[#E11D48]/20 transition-all duration-300"
-                >
-                  <ShoppingBag size={24} />
-                  Browse Marketplace
-                  <ArrowRight size={20} className="ml-1" />
-                </motion.button>
+            <motion.div variants={itemVariants} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-10">
+              <Link to="/marketplace" className="w-full sm:w-auto">
+                <button className="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#E11D48] hover:bg-[#DC2626] text-white px-8 py-4 rounded-2xl font-bold text-base shadow-lg shadow-[#E11D48]/20 transition-all cursor-pointer">
+                  <ShoppingBag size={20} /> Browse Marketplace <ArrowRight size={18} className="ml-1" />
+                </button>
               </Link>
-
-              <motion.a
-                href="https://wa.me/250780188958?text=Hello%20Gura%20Nawe%2C%20I%20want%20to%20learn%20about%20your%20digital%20assets."
+              <a
+                href="https://wa.me/250780188958?text=Hello%20Gura%20Nawe"
                 target="_blank"
                 rel="noreferrer"
-                whileHover={{ scale: 1.02, y: -2 }}
-                whileTap={{ scale: 0.98, y: 0 }}
-                className="w-full sm:w-auto flex items-center justify-center gap-3 bg-slate-100 text-slate-900 hover:bg-slate-200 px-8 sm:px-10 py-4 sm:py-5 rounded-2xl font-bold text-lg shadow-sm border border-slate-200 transition-all duration-300"
+                className="w-full sm:w-auto flex items-center justify-center gap-3 bg-slate-900 text-white hover:bg-slate-800 px-8 py-4 rounded-2xl font-bold text-base border border-slate-800 transition-all"
               >
-                <MessageCircle size={24} className="text-[#0cf862]" />
-                Chat on WhatsApp
-              </motion.a>
-            </motion.div>
-
-            <motion.div variants={containerVariants} initial="hidden" animate="visible" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-              {statMetrics.map((stat, i) => (
-                <motion.div
-                  key={i}
-                  variants={itemVariants}
-                  whileHover={{ scale: 1.05, y: -4 }}
-                  className={cn(
-                    "group relative p-4 sm:p-5 rounded-2xl border transition-all duration-300 bg-white border-slate-200",
-                    "hover:border-[#E11D48] hover:shadow-md hover:shadow-[#E11D48]/10"
-                  )}
-                >
-                  <div className={cn(
-                    "absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-10 transition-opacity",
-                    `bg-gradient-to-br ${stat.color}`
-                  )} />
-                  <div className="relative z-10">
-                    <div className={cn(
-                      "w-10 h-10 rounded-xl mb-3 flex items-center justify-center",
-                      `bg-gradient-to-br ${stat.color}`,
-                      "text-white shadow-lg"
-                    )}>
-                      <stat.icon size={20} />
-                    </div>
-                    <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mb-1">
-                      {stat.value}
-                    </p>
-                    <p className="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 line-clamp-2">
-                      {stat.label}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
+                <MessageCircle size={20} className="text-[#0cf862]" /> Chat on WhatsApp
+              </a>
             </motion.div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="relative h-[min(70vh,720px)] max-h-[740px] min-h-[420px] flex items-center justify-center"
-          >
-            <motion.div
-              animate={{ y: [0, -20, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="relative w-full max-w-[34rem] sm:max-w-[40rem] lg:max-w-[46rem] aspect-square"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-red-500/20 via-purple-500/10 to-blue-500/10 rounded-3xl blur-3xl" />
-              <div className="relative w-full h-full rounded-3xl lg:rounded-[40px] overflow-hidden shadow-2xl border-4 sm:border-8 border-white/20 dark:border-slate-700/30 backdrop-blur-xl">
-                <img
-                  src={heroImageSrc}
-                  alt="Premium digital marketplace"
-                  onError={handleHeroImageError}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1.2 }}
-                    className="flex items-center gap-2 mb-2"
-                  >
-                    <span className="font-bold text-lg">New Premium Listing</span>
-                  </motion.div>
-                  <p className="text-sm text-white/80">Premium digital growth assets for modern creators.</p>
-                </div>
-              </div>
-            </motion.div>
+          <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }} className="relative w-full flex items-center justify-center">
+            <div className="relative w-full max-w-lg aspect-square rounded-3xl overflow-hidden shadow-2xl border border-slate-800 bg-slate-900">
+              <img src={heroImageSrc} alt="Hero" onError={handleHeroImageError} className="w-full h-full object-cover" />
+            </div>
           </motion.div>
         </div>
       </div>
