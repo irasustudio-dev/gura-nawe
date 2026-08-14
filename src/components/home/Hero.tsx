@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { ShoppingBag, MessageCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -8,11 +8,10 @@ export default function Hero() {
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
-          {/* Ibumoso: Amagambo */}
           <div className="w-full lg:col-span-7 flex flex-col items-start text-left">
             <div className="mb-4">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider shadow-sm">
-                <span className="flex h-2 w-2 rounded-full bg-red-600 animate-pulse" />
+                <span className="flex h-2 w-2 rounded-full bg-red-600" />
                 Verified Premium Marketplace
               </div>
             </div>
@@ -45,7 +44,6 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Iburyo: Ifoto */}
           <div className="w-full lg:col-span-5 flex items-center justify-center">
             <div className="relative w-full max-w-md aspect-square rounded-3xl overflow-hidden shadow-2xl border border-slate-800 bg-slate-900">
               <img 
