@@ -8,6 +8,7 @@ import adminLogin from './api/admin/login';
 import adminLogout from './api/admin/logout';
 import adminProducts from './api/admin/products';
 import adminUpload from './api/admin/upload';
+import image from './api/image';
 import listings from './api/listings';
 
 type ApiHandler = (request: VercelRequest, response: VercelResponse) => unknown;
@@ -36,6 +37,7 @@ function localApiPlugin(): Plugin {
       api.put('/admin/products', apiMiddleware(adminProducts));
       api.post('/admin/upload', apiMiddleware(adminUpload));
       api.post('/upload', apiMiddleware(adminUpload));
+      api.get('/image', apiMiddleware(image));
       server.middlewares.use('/api', api);
     },
   };

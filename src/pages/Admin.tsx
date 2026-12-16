@@ -8,6 +8,7 @@ import {
 } from '../utils/marketplaceStore';
 import type { Product } from '../types';
 import { notifyError, notifySuccess } from '../utils/notifications';
+import { getSafeImageUrl } from '../utils/utils';
 
 const blankProduct: Product = {
   id: '',
@@ -395,7 +396,7 @@ export default function Admin() {
                 </label>
                 {draft.thumbnail && (
                   <img
-                    src={draft.thumbnail}
+                    src={getSafeImageUrl(draft.thumbnail, draft.name || 'Marketplace', '#ef4444')}
                     alt="Selected listing preview"
                     className="h-36 w-48 rounded-2xl border border-slate-200 object-cover dark:border-slate-700"
                   />

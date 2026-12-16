@@ -35,9 +35,25 @@ export function getSafeImageUrl(imageSrc?: string | null, label = 'Marketplace',
   const trimmed = imageSrc.trim();
   const looksLikeExternalUrl = /^https?:\/\//i.test(trimmed);
   const looksLikeDataUrl = /^data:image\//i.test(trimmed);
+  const looksLikeLocalPath = trimmed.startsWith('/') && !trimmed.startsWith('//');
 
-  if (!trimmed || (!looksLikeExternalUrl && !looksLikeDataUrl)) {
+  if (!trimmed || (!looksLikeExternalUrl && !looksLikeDataUrl && !looksLikeLocalPath)) {
     return buildPlaceholderImageUrl(label, accent);
+  }
+
+  if (looksLikeExternalUrl) {
+    try {
+      const imageUrl = new URL(trimmed);
+      if (
+        imageUrl.hostname.endsWith('.blob.vercel-storage.com') &&
+        imageUrl.pathname.startsWith('/marketplace/images/')
+      ) {
+        const pathname = imageUrl.pathname.slice(1);
+        return `/api/image?key=${encodeURIComponent(pathname)}`;
+      }
+    } catch {
+      return buildPlaceholderImageUrl(label, accent);
+    }
   }
 
   return trimmed;

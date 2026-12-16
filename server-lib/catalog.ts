@@ -1,4 +1,4 @@
-import { list, put } from '@vercel/blob';
+import { get, put } from '@vercel/blob';
 import type { Product } from '../src/types.js';
 import { initialCatalog } from './initialCatalog.js';
 import {
@@ -33,18 +33,20 @@ export async function readCatalog() {
   }
 
   try {
-    const result = await list({ prefix: CATALOG_PATH, limit: 10, token });
-    const catalogBlob = result.blobs.find((blob) => blob.pathname === CATALOG_PATH);
-    if (!catalogBlob) {
+    const blob = await get(CATALOG_PATH, {
+      access: 'private',
+      token,
+      useCache: false,
+    });
+    if (!blob) {
       return initialCatalog;
     }
 
-    const response = await fetch(`${catalogBlob.url}?v=${Date.now()}`, { cache: 'no-store' });
-    if (!response.ok) {
-      throw new Error(`Catalog download returned HTTP ${response.status}.`);
+    if (blob.statusCode !== 200) {
+      return initialCatalog;
     }
 
-    const products = parseProducts(await response.json());
+    const products = parseProducts(JSON.parse(await new Response(blob.stream).text()));
     return { ...initialCatalog, products };
   } catch (error) {
     console.error('Vercel Blob catalog read failed; serving the checked-in marketplace data:', error);
@@ -66,7 +68,7 @@ export async function writeProducts(value: unknown) {
 
   try {
     await put(CATALOG_PATH, JSON.stringify(products), {
-      access: 'public',
+      access: 'private',
       addRandomSuffix: false,
       allowOverwrite: true,
       cacheControlMaxAge: 60,

@@ -67,12 +67,13 @@ export default async function handler(request: VercelRequest, response: VercelRe
   try {
     const extension = fileExtensions[parsed.data.contentType];
     const blob = await put(`marketplace/images/${randomUUID()}.${extension}`, image, {
-      access: 'public',
+      access: 'private',
       contentType: parsed.data.contentType,
       token: process.env.BLOB_READ_WRITE_TOKEN,
     });
 
-    return response.status(201).json({ url: blob.url });
+    const url = `/api/image?key=${encodeURIComponent(blob.pathname)}`;
+    return response.status(201).json({ url });
   } catch (error) {
     console.error('Unable to upload marketplace image:', error);
     return response.status(500).json({
