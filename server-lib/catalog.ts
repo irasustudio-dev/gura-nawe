@@ -1,6 +1,6 @@
 import { list, put } from '@vercel/blob';
-import initialCatalog from '../src/data/marketplace.json';
 import type { Product } from '../src/types.js';
+import { initialCatalog } from './initialCatalog.js';
 import {
   isLocalFileStorageEnabled,
   readLocalCatalog,

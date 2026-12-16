@@ -3,6 +3,11 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "regions": ["sfo1"],
+  "functions": {
+    "api/**/*.ts": {
+      "includeFiles": "src/data/marketplace.json"
+    }
+  },
   "trailingSlash": false,
   "headers": [
     {

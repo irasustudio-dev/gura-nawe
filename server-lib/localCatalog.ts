@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import initialCatalog from '../src/data/marketplace.json';
 import type { Product } from '../src/types.js';
 import { parseProducts } from './catalogValidation.js';
+import { initialCatalog } from './initialCatalog.js';
 
 const CATALOG_FILE = resolve(process.cwd(), 'src', 'data', 'marketplace.json');
 const UPLOAD_DIRECTORY = resolve(process.cwd(), 'public', 'uploads');
