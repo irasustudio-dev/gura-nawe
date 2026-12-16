@@ -1,1 +1,1 @@
-export { config, default } from './admin/upload';
+export { config, default } from './admin/upload.js';

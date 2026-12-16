@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Product } from '../../src/types';
+import type { Product } from '../src/types.js';
 
 const productSchema = z.object({
   id: z.string().min(1).max(100),

@@ -4,9 +4,9 @@ import { z } from 'zod';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import {
   isAdminAuthenticated,
-} from '../_lib/adminAuth';
-import { getBlobConfigurationError } from '../_lib/catalog';
-import { isLocalFileStorageEnabled, writeLocalImage } from '../_lib/localCatalog';
+} from '../../server-lib/adminAuth.js';
+import { getBlobConfigurationError } from '../../server-lib/catalog.js';
+import { isLocalFileStorageEnabled, writeLocalImage } from '../../server-lib/localCatalog.js';
 
 export const config = {
   api: {

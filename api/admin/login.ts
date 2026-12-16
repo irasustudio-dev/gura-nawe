@@ -3,7 +3,7 @@ import {
   getAdminConfigurationError,
   setAdminSessionCookie,
   verifyAdminPassword,
-} from '../_lib/adminAuth';
+} from '../../server-lib/adminAuth.js';
 
 export default function handler(request: VercelRequest, response: VercelResponse) {
   response.setHeader('Cache-Control', 'no-store');

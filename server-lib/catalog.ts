@@ -1,12 +1,12 @@
 import { list, put } from '@vercel/blob';
-import initialCatalog from '../../src/data/marketplace.json';
-import type { Product } from '../../src/types';
+import initialCatalog from '../src/data/marketplace.json';
+import type { Product } from '../src/types.js';
 import {
   isLocalFileStorageEnabled,
   readLocalCatalog,
   writeLocalProducts,
-} from './localCatalog';
-import { parseProducts } from './catalogValidation';
+} from './localCatalog.js';
+import { parseProducts } from './catalogValidation.js';
 
 const CATALOG_PATH = 'marketplace/products.json';
 

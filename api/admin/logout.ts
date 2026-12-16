@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { clearAdminSessionCookie } from '../_lib/adminAuth';
+import { clearAdminSessionCookie } from '../../server-lib/adminAuth.js';
 
 export default function handler(request: VercelRequest, response: VercelResponse) {
   response.setHeader('Cache-Control', 'no-store');

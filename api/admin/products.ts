@@ -2,14 +2,14 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import {
   getAdminConfigurationError,
   isAdminAuthenticated,
-} from '../_lib/adminAuth';
+} from '../../server-lib/adminAuth.js';
 import {
   getBlobConfigurationError,
   parseProducts,
   readCatalog,
   writeProducts,
-} from '../_lib/catalog';
-import { isLocalFileStorageEnabled } from '../_lib/localCatalog';
+} from '../../server-lib/catalog.js';
+import { isLocalFileStorageEnabled } from '../../server-lib/localCatalog.js';
 
 export default async function handler(request: VercelRequest, response: VercelResponse) {
   response.setHeader('Cache-Control', 'no-store');
