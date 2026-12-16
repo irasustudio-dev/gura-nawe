@@ -12,7 +12,7 @@ export default function Logo({ className = 'w-8 h-8', alt = 'GURA NAWE logo' }: 
     <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" className={className} role="img" aria-label={alt}>
       <defs>
         <linearGradient id="guraLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#EF4444" />
+          <stop offset="0%" stopColor="#DC2626" />
           <stop offset="100%" stopColor="#DC2626" />
         </linearGradient>
       </defs>
@@ -28,7 +28,7 @@ export default function Logo({ className = 'w-8 h-8', alt = 'GURA NAWE logo' }: 
 
   return (
     <img
-      src="/logo.svg"
+      src="/logo.png.jpeg"
       alt={alt}
       className={className}
       onError={() => setHasError(true)}

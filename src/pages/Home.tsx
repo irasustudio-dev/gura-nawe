@@ -12,8 +12,8 @@ import ProductCard from '../components/home/ProductCard';
 export default function Home() {
   const { store, services, products } = useMarketplaceData();
   useSEO({
-    title: "GURA NAWE - Rwanda's Premium Digital Assets & Social Media Marketplace",
-    description: "GURA NAWE is Rwanda's premium digital marketplace for creators, influencers and brands. Buy, sell and scale social media accounts with secure WhatsApp support and trusted local expertise.",
+    title: 'Buy & Sell Trusted Social Media Accounts in Rwanda | GURA NAWE',
+    description: 'Buy trusted YouTube, Facebook, Instagram and TikTok accounts or list your own for sale. Browse real listings with clear prices and contact GURA NAWE on WhatsApp.',
   });
 
   const featuredServices = services.slice(0, 3);
@@ -30,7 +30,7 @@ export default function Home() {
       {featuredProducts.length > 0 && (
         <section className="py-12">
           <div className="max-w-7xl mx-auto px-4">
-            <SectionHeader title="Featured Listings" subtitle="Handpicked digital assets for fast growth" />
+            <SectionHeader title="Featured Social Media Accounts" subtitle="Browse trusted YouTube, Facebook, Instagram, and TikTok accounts." />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
               {featuredProducts.map((p) => (
                 <ProductCard key={p.id} product={p} />
@@ -45,8 +45,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
-              <h3 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mb-2">Sell your digital asset</h3>
-              <p className="text-slate-600 dark:text-slate-300">List your account or channel securely and connect with serious buyers in minutes.</p>
+              <h3 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mb-2">Sell your social media account</h3>
+              <p className="text-slate-600 dark:text-slate-300">List your YouTube, Facebook, Instagram, or TikTok account and connect with buyers.</p>
             </div>
             <a
               href={sellLink}
@@ -55,7 +55,7 @@ export default function Home() {
               className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-7 py-4 rounded-2xl font-bold text-base sm:text-lg shadow-xl shadow-red-600/30 transition-all hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
             >
               <Upload size={22} />
-              Start Selling
+              List Your Account
             </a>
           </div>
         </div>
@@ -67,8 +67,8 @@ export default function Home() {
         
         <div className="max-w-7xl mx-auto px-4 relative">
           <SectionHeader 
-            title="Accelerate Your Growth" 
-            subtitle="Professional services designed to boost your social presence instantly and organically."
+            title="Services for Social Media Account Owners"
+            subtitle="Get practical support for the YouTube, Facebook, Instagram, and TikTok accounts you buy or sell."
             centered
           />
 
@@ -95,29 +95,29 @@ export default function Home() {
       </section>
 
       {/* Trust Stats */}
-      <section className="py-24 bg-slate-900 border-y border-slate-800 text-white">
+      <section className="py-24 border-y border-slate-200 bg-white text-[#111827] transition-colors dark:border-slate-800 dark:bg-[#0B0F19] dark:text-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-12 text-center">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-              <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-6 text-red-400">
+              <div className="w-16 h-16 bg-red-50 dark:bg-slate-900 rounded-2xl flex items-center justify-center mx-auto mb-6 text-red-600 dark:text-red-400">
                 <ShieldCheck size={40} />
               </div>
               <h3 className="text-4xl font-black mb-2 tracking-tighter">1,200+</h3>
-              <p className="text-slate-400 font-medium">Successful Deals Completed</p>
+              <p className="text-slate-600 dark:text-slate-300 font-medium">Successful Deals Completed</p>
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}>
-              <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-6 text-emerald-400">
+              <div className="w-16 h-16 bg-red-50 dark:bg-slate-900 rounded-2xl flex items-center justify-center mx-auto mb-6 text-red-600 dark:text-red-400">
                 <Star size={40} />
               </div>
               <h3 className="text-4xl font-black mb-2 tracking-tighter">4.9/5</h3>
-              <p className="text-slate-400 font-medium">Customer Satisfaction Rate</p>
+              <p className="text-slate-600 dark:text-slate-300 font-medium">Customer Satisfaction Rate</p>
             </motion.div>
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
-              <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-6 text-blue-400">
+              <div className="w-16 h-16 bg-red-50 dark:bg-slate-900 rounded-2xl flex items-center justify-center mx-auto mb-6 text-red-600 dark:text-red-400">
                 <Zap size={40} />
               </div>
               <h3 className="text-4xl font-black mb-2 tracking-tighter">24/7</h3>
-              <p className="text-slate-400 font-medium">Fast WhatsApp Support</p>
+              <p className="text-slate-600 dark:text-slate-300 font-medium">Fast WhatsApp Support</p>
             </motion.div>
           </div>
         </div>
@@ -133,9 +133,9 @@ export default function Home() {
             <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-red-400/30 via-transparent to-transparent opacity-50" />
             
             <div className="relative z-10 max-w-2xl mx-auto">
-              <h2 className="text-4xl md:text-5xl font-black mb-6 leading-tight">Ready to Start Your Digital Journey?</h2>
+              <h2 className="text-4xl md:text-5xl font-black mb-6 leading-tight">Buy or Sell a Social Media Account</h2>
               <p className="text-xl text-red-100 mb-10 leading-relaxed">
-                Join thousands of creators who successfully sold and bought digital accounts through GURA NAWE. Safe, fast, and professional.
+                Browse YouTube, Facebook, Instagram, and TikTok listings, or contact us to sell your account.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                 <Link to="/marketplace" className="w-full sm:w-auto bg-white text-red-600 px-10 py-5 rounded-[24px] font-bold text-lg shadow-2xl transition-all hover:scale-105 active:scale-95">

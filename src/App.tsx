@@ -4,6 +4,7 @@
  */
 
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { ErrorBoundary } from './components/shared/ErrorBoundary';
 import { ToastProvider } from './utils/notifications';
@@ -17,14 +18,30 @@ import AdminPage from './pages/Admin';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/shared/ScrollToTop';
+import { notifyError } from './utils/notifications';
+import { refreshMarketplaceData } from './utils/marketplaceStore';
 
 export default function App() {
+  useEffect(() => {
+    let active = true;
+    refreshMarketplaceData().catch((error: unknown) => {
+      console.error('Unable to refresh live marketplace data:', error);
+      if (active) {
+        notifyError('Unable to load the latest listings. Please refresh the page.');
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <ErrorBoundary>
       <ThemeProvider>
         <Router>
           <ToastProvider />
-          <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+          <div className="min-h-screen bg-[#F9FAFB] dark:bg-[#0B0F19] text-[#111827] dark:text-white transition-colors duration-300">
             <ScrollToTop />
             <Navbar />
             <main>

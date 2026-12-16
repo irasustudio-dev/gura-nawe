@@ -1,9 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Poppins", sans-serif;
+  --color-slate-50: #F9FAFB;
+  --color-slate-900: #111827;
+  --color-slate-950: #0B0F19;
   
   --animate-bounce-slow: bounce-slow 3s ease-in-out infinite;
   --animate-float: float 4s ease-in-out infinite;
@@ -36,25 +41,25 @@
   :root {
     color-scheme: light;
     --color-bg: #ffffff;
-    --color-text: #0f172a;
-    --color-body: #334155;
-    --color-surface: #f8fafc;
+    --color-text: #111827;
+    --color-body: #111827;
+    --color-surface: #F9FAFB;
     --color-surface-strong: #ffffff;
-    --color-border: #f1f5f9;
-    --color-accent: #E11D48;
+    --color-border: #e5e7eb;
+    --color-accent: #DC2626;
     --color-accent-dark: #DC2626;
     --color-muted: #64748b;
   }
 
   .dark {
     color-scheme: dark;
-    --color-bg: #0f172a;
-    --color-text: #f8fafc;
-    --color-body: #cbd5e1;
-    --color-surface: #1e293b;
-    --color-surface-strong: #0f172a;
+    --color-bg: #0B0F19;
+    --color-text: #ffffff;
+    --color-body: #e5e7eb;
+    --color-surface: #111827;
+    --color-surface-strong: #0B0F19;
     --color-border: #334155;
-    --color-accent: #E11D48;
+    --color-accent: #DC2626;
     --color-accent-dark: #DC2626;
     --color-muted: #94a3b8;
   }
@@ -66,8 +71,8 @@
 
   body {
     @apply font-sans transition-colors duration-300;
-    background-color: #ffffff !important;
-    color: #0f172a;
+    background-color: var(--color-bg);
+    color: var(--color-text);
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -191,19 +196,19 @@
 /* Red & White Gradient Utilities */
 @layer utilities {
   .bg-gradient-red {
-    @apply bg-gradient-to-r from-[#E11D48] to-[#DC2626];
+    @apply bg-gradient-to-r from-[#DC2626] to-[#B91C1C];
   }
   
   .bg-gradient-red-orange {
-    @apply bg-gradient-to-r from-[#E11D48] to-[#DC2626];
+    @apply bg-gradient-to-r from-[#DC2626] to-[#B91C1C];
   }
   
   .text-gradient-red {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#E11D48] to-[#DC2626];
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#DC2626] to-[#B91C1C];
   }
   
   .text-gradient-emerald {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#E11D48] to-[#B91C1C];
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#DC2626] to-[#B91C1C];
   }
 }
 
@@ -248,7 +253,7 @@
 /* Button Utilities */
 @layer utilities {
   .btn-primary {
-    @apply bg-gradient-to-r from-[#E11D48] to-[#DC2626] hover:from-[#DC2626] hover:to-[#B91C1C] text-white px-6 py-3 rounded-2xl font-bold transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-red-600/20 hover:shadow-xl hover:shadow-red-600/35;
+    @apply bg-gradient-to-r from-[#DC2626] to-[#B91C1C] hover:from-[#B91C1C] hover:to-[#991B1B] text-white px-6 py-3 rounded-2xl font-bold transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-red-600/20 hover:shadow-xl hover:shadow-red-600/35;
   }
   
   .btn-secondary {
@@ -256,7 +261,7 @@
   }
   
   .btn-ghost {
-    @apply text-slate-700 dark:text-slate-200 hover:text-[#E11D48] dark:hover:text-[#E11D48] transition-colors duration-200;
+    @apply text-slate-700 dark:text-slate-200 hover:text-[#DC2626] dark:hover:text-[#DC2626] transition-colors duration-200;
   }
 }
 

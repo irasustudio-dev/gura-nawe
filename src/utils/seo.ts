@@ -10,8 +10,8 @@ interface MetaConfig {
 }
 
 const defaultMeta: MetaConfig = {
-  title: "GURA NAWE - Rwanda's Premium Digital Assets & Social Media Marketplace",
-  description: "GURA NAWE is Rwanda's premium digital assets and social media marketplace for creators, influencers, and businesses. Buy, sell and scale social media accounts with secure WhatsApp support and trusted local expertise.",
+  title: 'Buy & Sell Trusted Social Media Accounts in Rwanda | GURA NAWE',
+  description: 'Buy trusted YouTube, Facebook, Instagram and TikTok accounts or list your own for sale. Browse real listings with clear prices and contact GURA NAWE on WhatsApp.',
   image: 'https://guranawe.rw/og-image.jpg',
   type: 'website',
 };

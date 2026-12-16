@@ -15,7 +15,7 @@ Update
 ### Core Features
 - 🛍️ **Digital Marketplace** - Buy and sell YouTube channels, TikTok accounts, Instagram pages, and more
 - 🎨 **Modern UI/UX** - Built with React 19, TypeScript, and Tailwind CSS 4
-- 🌙 **Dark Mode** - Full dark mode support with automatic theme detection
+- 🌙 **Light & Dark Mode** - Light mode by default with a site-wide theme toggle
 - 📱 **Responsive Design** - Mobile-first approach optimized for all devices
 - 🔐 **Form Validation** - Zod schema validation with real-time feedback
 - 📊 **Analytics** - Google Analytics 4 integration ready
@@ -26,6 +26,8 @@ Update
 
 ### Business Features
 - ✅ Secure product listings
+- ✅ Password-protected Admin dashboard with server-side sessions
+- ✅ Product catalog and image uploads persisted with Vercel Blob
 - ✅ Real-time WhatsApp integration
 - ✅ Service offerings (growth services)
 - ✅ Multi-category support
@@ -36,7 +38,7 @@ Update
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 18.x or higher
+- Node.js 20.x or higher
 - npm 9.x or higher
 
 ### Installation
@@ -56,10 +58,15 @@ cp .env.example .env.local
 VITE_GEMINI_API_KEY=your_key_here
 VITE_GOOGLE_ANALYTICS_ID=your_ga_id
 VITE_APP_ENV=development
+ADMIN_PASSWORD=choose_a_strong_password
+ADMIN_SESSION_SECRET=generate_a_random_secret
+BLOB_READ_WRITE_TOKEN=your_vercel_blob_read_write_token
 
 # 5. Start development server
 npm run dev
 ```
+
+Admin settings are server-only. Do not prefix them with `VITE_` or expose them in client-side code. Local Admin access needs `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`; without a Blob token, the Vite API saves products to `src/data/marketplace.json` and uploads images to `public/uploads/`. Commit and push those files to deploy the local changes (when the repository is connected to Vercel). Production remote Admin writes need a Vercel Blob read/write token configured as `BLOB_READ_WRITE_TOKEN`; a Vercel serverless function cannot persist changes to the Git checkout. When Blob reads fail, public listings fall back to the checked-in catalog; remote writes return a specific storage error instead of pretending they succeeded.
 
 Visit `http://localhost:3000` in your browser.
 
@@ -165,6 +172,9 @@ VITE_SENTRY_DSN=your_sentry_dsn
 VITE_APP_ENV=production
 VITE_ENABLE_ANALYTICS=true
 VITE_ENABLE_ERROR_TRACKING=true
+ADMIN_PASSWORD=choose_a_strong_password
+ADMIN_SESSION_SECRET=generate_a_random_secret
+BLOB_READ_WRITE_TOKEN=your_vercel_blob_read_write_token
 ```
 
 ## 📱 Browser Support
@@ -182,13 +192,13 @@ VITE_ENABLE_ERROR_TRACKING=true
 
 ### Colors
 ```
-Primary:        #7c3aed (Violet)
+Primary:        #DC2626 (Red)
 Success:        #10b981 (Emerald)
 Error:          #ef4444 (Red)
 Warning:        #f59e0b (Amber)
 Info:           #0ea5e9 (Cyan)
-Background:     #f1f5f9 (Light) / #0f172a (Dark)
-Text:           #1e293b (Light) / #f1f5f9 (Dark)
+Background:     #FFFFFF / #F9FAFB (Light) / #0B0F19 (Dark)
+Text:           #111827 (Light) / #FFFFFF (Dark)
 ```
 
 ### Typography

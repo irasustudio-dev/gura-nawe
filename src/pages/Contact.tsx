@@ -140,7 +140,7 @@ export default function Contact() {
                <form className="space-y-6 relative z-10" onSubmit={(e) => e.preventDefault()}>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Full Name</label>
+                      <label className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest ml-1">Full Name</label>
                       <input 
                         type="text" 
                         placeholder="John Doe" 
@@ -148,7 +148,7 @@ export default function Contact() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Email Address</label>
+                      <label className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest ml-1">Email Address</label>
                       <input 
                         type="email" 
                         placeholder="john@example.com" 
@@ -158,7 +158,7 @@ export default function Contact() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Subject</label>
+                    <label className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest ml-1">Subject</label>
                     <select className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 py-4 px-6 rounded-2xl focus:outline-none focus:ring-2 focus:ring-red-500/20 focus:border-red-500 transition-all font-medium text-slate-900 dark:text-white appearance-none">
                       <option>Buying an Account</option>
                       <option>Selling my Assets</option>
@@ -169,7 +169,7 @@ export default function Contact() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Your Message</label>
+                    <label className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest ml-1">Your Message</label>
                     <textarea 
                       rows={5} 
                       placeholder="How can we help you?" 
@@ -183,7 +183,7 @@ export default function Contact() {
                </form>
             </div>
 
-            <div className="mt-12 flex items-center justify-center gap-8 text-slate-400">
+            <div className="mt-12 flex items-center justify-center gap-8 text-slate-500 dark:text-slate-400">
                <a href={store.socialLinks.instagram} className="hover:text-red-600 transition-colors"><Instagram size={28} /></a>
                <a href={store.socialLinks.facebook} className="hover:text-red-600 transition-colors"><Facebook size={28} /></a>
                <a href="https://twitter.com/guranawe" target="_blank" rel="noreferrer" className="hover:text-red-600 transition-colors"><Twitter size={28} /></a>

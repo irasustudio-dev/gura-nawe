@@ -13,7 +13,7 @@ export default function Footer() {
         {/* Brand */}
         <div className="space-y-6">
           <Link to="/" className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-slate-950/10 border border-white/10 flex items-center justify-center shadow-[0_20px_60px_-30px_rgba(229,9,20,0.12)] backdrop-blur-sm">
+            <div className="w-10 h-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-sm">
               <Logo className="w-6 h-6" />
             </div>
             <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white uppercase">
@@ -21,7 +21,7 @@ export default function Footer() {
             </span>
           </Link>
           <p className="text-slate-500 dark:text-slate-400 leading-relaxed max-w-xs">
-            Premium digital commerce made private, polished, and efficient.
+            Buy or sell trusted YouTube, Facebook, Instagram, and TikTok accounts in Rwanda.
           </p>
           <div className="flex items-center gap-3">
             <a
@@ -47,10 +47,10 @@ export default function Footer() {
 
         {/* Quick Links */}
         <div>
-          <h4 className="text-slate-900 font-bold mb-6">Marketplace</h4>
+          <h4 className="text-slate-900 dark:text-white font-bold mb-6">Marketplace</h4>
           <ul className="space-y-4">
             <li>
-              <Link to="/marketplace?cat=youtube" className="text-slate-600 hover:text-[#E11D48] transition-colors">
+              <Link to="/marketplace?cat=youtube" className="text-slate-600 dark:text-slate-300 hover:text-[#DC2626] transition-colors">
                 YouTube Channels
               </Link>
             </li>
@@ -74,10 +74,10 @@ export default function Footer() {
 
         {/* Support */}
         <div>
-          <h4 className="text-slate-900 font-bold mb-6">Company</h4>
+          <h4 className="text-slate-900 dark:text-white font-bold mb-6">Company</h4>
           <ul className="space-y-4">
             <li>
-              <Link to="/about" className="text-slate-600 hover:text-[#E11D48] transition-colors">
+              <Link to="/about" className="text-slate-600 dark:text-slate-300 hover:text-[#DC2626] transition-colors">
                 About Us
               </Link>
             </li>

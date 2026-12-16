@@ -28,8 +28,8 @@ export default function Marketplace() {
   }, [activeCategory, searchQuery, products]);
 
   useSEO({
-    title: "Marketplace - GURA NAWE | Rwanda's Premium Digital Assets & Social Media Marketplace",
-    description: "Browse verified social media accounts and premium digital assets on GURA NAWE. Trusted Rwanda marketplace for creators, influencers and businesses.",
+    title: 'Social Media Accounts for Sale | GURA NAWE Marketplace',
+    description: 'Browse YouTube, Facebook, Instagram and TikTok accounts with clear prices and account stats, then contact GURA NAWE on WhatsApp to buy.',
   });
 
   const handleCategoryChange = (id: string) => {
@@ -38,11 +38,11 @@ export default function Marketplace() {
   };
 
   return (
-    <div className="pt-32 pb-24 min-h-screen bg-slate-50">
+    <div className="pt-32 pb-24 min-h-screen bg-[#F9FAFB] dark:bg-[#0B0F19]">
       <div className="max-w-7xl mx-auto px-4">
         <SectionHeader 
           title="Marketplace" 
-          subtitle="Discover, compare and buy premium digital assets for your next project."
+          subtitle="Compare trusted YouTube, Facebook, Instagram, and TikTok accounts available to buy."
         />
 
         {/* Filters & Search */}
@@ -55,14 +55,14 @@ export default function Marketplace() {
             <input 
               type="text" 
               placeholder="Search YouTube channels, TikTok accounts, eBooks..."
-              className="w-full bg-white border border-slate-200 rounded-2xl py-4 pl-12 pr-4 text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#E11D48]/20 focus:border-[#E11D48] transition-all shadow-sm"
+              className="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl py-4 pl-12 pr-4 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#DC2626]/20 focus:border-[#DC2626] transition-all shadow-sm"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
             {searchQuery && (
               <button 
                 onClick={() => setSearchQuery('')}
-                className="absolute inset-y-0 right-4 flex items-center text-slate-400 hover:text-slate-600 transition-colors"
+                className="absolute inset-y-0 right-4 flex items-center text-slate-400 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
               >
                 <X size={20} />
               </button>
@@ -100,12 +100,12 @@ export default function Marketplace() {
 
         {/* Results Info */}
         <div className="flex items-center justify-between mb-8">
-          <p className="text-slate-500 font-medium">
+          <p className="text-slate-500 dark:text-slate-400 font-medium">
             Showing <span className="text-slate-900 dark:text-white font-bold">{filteredProducts.length}</span> assets
           </p>
-          <div className="flex items-center gap-2 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm">
-             <button className="p-2 rounded-lg bg-[#E11D48] text-white shadow-sm"><LayoutGrid size={18} /></button>
-             <button className="p-2 rounded-lg text-slate-500 hover:text-slate-700"><List size={18} /></button>
+          <div className="flex items-center gap-2 bg-white dark:bg-slate-900 p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+             <button className="p-2 rounded-lg bg-[#DC2626] text-white shadow-sm"><LayoutGrid size={18} /></button>
+             <button className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-white"><List size={18} /></button>
           </div>
         </div>
 
@@ -122,7 +122,7 @@ export default function Marketplace() {
               <Search size={40} />
             </div>
             <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">No assets found</h3>
-            <p className="text-slate-500">We couldn't find any assets matching your filters. Try a different search or category.</p>
+            <p className="text-slate-500 dark:text-slate-400">We couldn't find any assets matching your filters. Try a different search or category.</p>
             <button 
               onClick={() => {setSearchQuery(''); handleCategoryChange('all');}}
               className="mt-6 text-red-600 font-bold hover:underline"

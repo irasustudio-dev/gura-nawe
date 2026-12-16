@@ -32,13 +32,13 @@ const SolutionCard: FC<SolutionCardProps> = ({
       whileHover={{ y: -8, transition: { duration: 0.3 } }}
       className="group h-full"
     >
-      <div className="bg-slate-900 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-slate-800 hover:border-red-500 h-full flex flex-col justify-between">
+      <div className="bg-white dark:bg-slate-800 rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 border border-slate-200 dark:border-slate-700 hover:border-red-500 h-full flex flex-col justify-between">
         <div>
           <div className="w-16 h-16 bg-gradient-to-br from-red-600 to-orange-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg shadow-red-600/30">
             <Icon className="text-white" size={28} />
           </div>
-          <h3 className="text-xl font-bold text-white mb-3">{title}</h3>
-          <p className="text-slate-400 mb-6 text-sm leading-relaxed">{description}</p>
+          <h3 className="text-xl font-bold text-[#111827] dark:text-white mb-3">{title}</h3>
+          <p className="text-slate-600 dark:text-slate-300 mb-6 text-sm leading-relaxed">{description}</p>
         </div>
         <button
           onClick={handleWhatsApp}

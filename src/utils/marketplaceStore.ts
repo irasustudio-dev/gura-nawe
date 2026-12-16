@@ -42,6 +42,14 @@ function notifySubscribers() {
 let _lastRaw: string | null = null;
 let _lastParsed: Partial<MarketplaceSnapshot> | null = null;
 let _lastSnapshot: MarketplaceSnapshot | null = null;
+let _remoteSnapshot: MarketplaceSnapshot | null = null;
+
+const initialSnapshot: MarketplaceSnapshot = {
+  store: marketplaceData.store,
+  categories: marketplaceData.categories,
+  products: marketplaceData.products,
+  services: marketplaceData.services,
+};
 
 function readFromStorage(): Partial<MarketplaceSnapshot> | null {
   if (typeof window === 'undefined') {
@@ -70,6 +78,14 @@ function readFromStorage(): Partial<MarketplaceSnapshot> | null {
 }
 
 export function getMarketplaceData(): MarketplaceSnapshot {
+  if (_remoteSnapshot) {
+    return _remoteSnapshot;
+  }
+
+  if (import.meta.env.PROD) {
+    return initialSnapshot;
+  }
+
   const stored = readFromStorage();
 
   if (
@@ -88,6 +104,53 @@ export function getMarketplaceData(): MarketplaceSnapshot {
 
   _lastSnapshot = nextSnapshot;
   return nextSnapshot;
+}
+
+export function isMarketplaceSnapshot(value: unknown): value is MarketplaceSnapshot {
+  if (typeof value !== 'object' || value === null) return false;
+
+  const snapshot = value as Record<string, unknown>;
+  return (
+    typeof snapshot.store === 'object' &&
+    snapshot.store !== null &&
+    Array.isArray(snapshot.categories) &&
+    Array.isArray(snapshot.products) &&
+    Array.isArray(snapshot.services)
+  );
+}
+
+export async function refreshMarketplaceData() {
+  const response = await fetch('/api/listings', { cache: 'no-store' });
+  const result: unknown = await response.json();
+
+  if (!response.ok) {
+    const message =
+      typeof result === 'object' &&
+      result !== null &&
+      'error' in result &&
+      typeof result.error === 'string'
+        ? result.error
+        : 'Unable to load current listings.';
+    throw new Error(message);
+  }
+
+  if (!isMarketplaceSnapshot(result)) {
+    throw new Error('The listings response has an invalid format.');
+  }
+
+  _remoteSnapshot = result;
+  _lastRaw = null;
+  _lastParsed = null;
+  _lastSnapshot = result;
+  notifySubscribers();
+}
+
+export function replaceMarketplaceData(snapshot: MarketplaceSnapshot) {
+  _remoteSnapshot = snapshot;
+  _lastRaw = null;
+  _lastParsed = null;
+  _lastSnapshot = snapshot;
+  notifySubscribers();
 }
 
 export function saveMarketplaceData(nextState: Partial<MarketplaceSnapshot>) {

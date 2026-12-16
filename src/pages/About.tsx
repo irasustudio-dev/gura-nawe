@@ -69,7 +69,7 @@ export default function About() {
                 <s.icon size={32} />
               </div>
               <h3 className="text-4xl font-black text-slate-900 dark:text-white mb-2">{s.value}</h3>
-              <p className="text-slate-500 font-bold uppercase tracking-widest text-xs">{s.label}</p>
+              <p className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-widest text-xs">{s.label}</p>
             </div>
           ))}
         </div>
